@@ -1,0 +1,1000 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus from Scratch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=STIX+Two+Text:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning: calm, exact, encouraging
+   IDEA a quad-ruled engineering notebook, worked in blue pen, red pen and highlighter
+   PICTURE a live graph: drag a point to see the tangent slope and the area pile up beneath it
+   COLOUR white paper with a blue grid, cobalt title strip, red for slopes, yellow highlighter for area
+   TYPE Space Grotesk headings, Inter text, STIX Two Text for math
+   LAYOUT strip title, then graph wide left with controls right; phone stacks title, graph, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0e1a);--ink:light-dark(#14161d,#e8ebf5);--mut:light-dark(#4b5263,#a7afc4);--gr:light-dark(#e4eaff,#161d37);--gr2:light-dark(#c6d2ff,#29345e);--blue:light-dark(#1240e0,#86a2ff);--red:light-dark(#d4231b,#ff7366);--hl:light-dark(#e0b400,#d9b700);--hlf:light-dark(rgba(255,212,0,.42),rgba(230,194,0,.30));--pan:light-dark(#eef2ff,#11172f);--ln:light-dark(#cad5f7,#2b3762);--strip:light-dark(#1240e0,#18288f)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:'Space Grotesk',Inter,sans-serif;letter-spacing:-.02em;margin:0;text-wrap:balance}
+a{color:var(--blue)}
+p{margin:0 0 .8em}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--strip);color:#fff;padding-block:clamp(22px,3vw,40px)}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;font-weight:700}
+.top p{margin:0;font-size:17px;max-width:60ch;color:#e6eaff}
+.nav{display:flex;align-items:center;gap:2px;overflow-x:auto;background:var(--bg);border-bottom:1px solid var(--ln);padding:0 max(5vw,16px)}
+.nav a{flex:none;display:flex;align-items:center;min-height:48px;padding:0 12px;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px}
+.nav a:hover{color:var(--blue)}
+.prog{flex:none;margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mut);padding-left:16px;white-space:nowrap}
+.pbar{width:90px;height:6px;background:var(--gr);border-radius:3px;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--blue)}
+@media(min-width:900px){.nav{position:sticky;top:0;z-index:5}}
+.hero{background:var(--pan)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .fig{min-height:470px;background:var(--bg);border:1px solid var(--ln);border-radius:8px;touch-action:pan-y;cursor:ew-resize}
+.pan{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:18px}
+.pan h2{font-size:22px;line-height:1.15;margin-bottom:6px}
+.ctl{display:grid;margin-top:10px}
+.ctl label{display:flex;justify-content:space-between;gap:12px;font-weight:500;font-size:15px}
+output{font:400 17px 'STIX Two Text',serif;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--blue)}
+select{font:16px Inter,sans-serif;min-height:44px;width:100%;padding:0 10px;border:1px solid var(--ln);border-radius:6px;background:var(--bg);color:var(--ink)}
+.ro{margin:12px 0 0;padding:0;list-style:none;border-top:1px solid var(--ln)}
+.ro li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--ln);font-size:15px}
+.ro b{font:600 18px 'STIX Two Text',serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sw{display:block;width:22px;height:0;border-top:3px solid var(--red)}
+.sw.d{border-top-style:dashed}
+.sw.a{height:14px;border:1px solid var(--hl);background:var(--hlf)}
+.sw.p{width:12px;height:12px;border:0;border-radius:50%;background:var(--red);justify-self:center}
+.sw.b{border-top:4px solid var(--blue)}
+.sw.r{border-top:4px solid var(--red)}
+.sw.n{border:0}
+.hint{font-size:15px;color:var(--mut);margin:12px 0 0}
+.g{stroke:var(--gr);stroke-width:1}
+.ax{stroke:var(--mut);stroke-width:1.25}
+.tk{fill:var(--mut);font:13px Inter,sans-serif}
+svg text{paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+.cv{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round}
+.pp{fill:none;stroke:var(--mut);stroke-width:2;stroke-dasharray:5 5}
+.tg{stroke:var(--red);stroke-width:2.5}
+.sc{stroke:var(--red);stroke-width:2;stroke-dasharray:7 6;opacity:.85}
+.rr{fill:var(--hlf);stroke:var(--hl);stroke-width:1}
+.dt{fill:var(--red);stroke:var(--bg);stroke-width:2}
+.dh{fill:var(--bg);stroke:var(--red);stroke-width:2.5}
+.uc{fill:none;stroke:var(--ink);stroke-width:2}
+.cs{stroke:var(--blue);stroke-width:4;stroke-linecap:round}
+.sn{stroke:var(--red);stroke-width:4;stroke-linecap:round}
+.rad{stroke:var(--ink);stroke-width:2}
+.arc{fill:none;stroke:var(--mut);stroke-width:2}
+.pj{stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 4}
+.sv{fill:none;stroke:var(--red);stroke-width:3}
+.sf{fill:none;stroke:var(--gr2);stroke-width:2}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;font-weight:700;margin-bottom:14px}
+.bp .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px 56px}
+.bp p{max-width:66ch}
+.how{background:var(--pan);border-radius:8px;padding:20px 22px}
+.how h3{font-size:20px;margin-bottom:6px}
+.how ol{margin:0;padding-left:1.3em}
+.how li{margin:.35em 0}
+.route{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:26px 0 0;list-style:none;padding:0}
+.route li{position:relative;border-top:4px solid var(--blue);padding:24px 14px 0 0}
+.route li::before{content:'';position:absolute;top:-13px;left:0;width:22px;height:22px;border-radius:50%;background:var(--bg);border:4px solid var(--blue)}
+.route li.c{border-top-color:var(--red)}
+.route li.c::before{border-color:var(--red)}
+.route a{font:600 20px/1.2 'Space Grotesk',sans-serif;color:var(--ink);text-decoration:none}
+.route a:hover{color:var(--blue)}
+.route span{display:block;font-size:15px;color:var(--mut);margin-top:4px}
+.ph{background:var(--pan);border-top:1px solid var(--ln)}
+.ph .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 48px;align-items:end}
+.ph h2{margin:0}
+.ph p{margin:0;max-width:62ch}
+.les{border-top:2px solid var(--ink);padding-top:18px;margin-top:48px}
+.les:first-child{margin-top:0}
+.les header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px}
+h3{font-size:clamp(22px,2.6vw,28px);line-height:1.15;font-weight:600}
+h3 small{font-size:.8em;color:var(--mut);margin-right:.45em}
+.why{margin:8px 0 18px;max-width:76ch}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 36px;align-items:start}
+h4{font-size:17px;margin:0 0 8px;font-weight:600}
+.cols h4+p,.cols p+h4,.cols ol+h4,.cols .scroll+h4,.cols .key+h4{margin-top:16px}
+.steps{margin:0;padding-left:1.5em}
+.steps li{margin:.45em 0;padding-left:.2em}
+.steps li::marker{font-weight:700;color:var(--blue)}
+.ex{background-color:var(--bg);background-image:linear-gradient(var(--gr) 1px,transparent 1px),linear-gradient(90deg,var(--gr) 1px,transparent 1px);background-size:22px 22px;border:1px solid var(--ln);border-radius:8px;padding:16px 18px}
+.ln{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 16px;padding:7px 0;border-bottom:1px dashed var(--gr2)}
+.ln:last-child{border-bottom:0}
+.note{color:var(--mut);font-size:14px}
+.ex p{margin:.6em 0 .3em;font-size:15px}
+.m{font-family:'STIX Two Text',Cambria,'Times New Roman',serif;font-size:1.1em}
+sup,sub{font-size:.7em;line-height:0}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.25;margin:0 .12em}
+.fr>span{padding:0 .2em}
+.fr>span+span{border-top:1px solid currentColor}
+.lm{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.68em;line-height:1.15;margin:0 .12em 0 .02em}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.05;margin-right:.2em}
+.lim small{font-size:.62em}
+.key{display:block;padding:12px 14px;margin:6px 0 4px;border:1.5px solid var(--ink);border-radius:6px;text-align:center;font-size:1.2em;background:var(--bg);overflow-x:auto}
+details.qc{margin-top:18px;border:1px solid var(--ln);border-radius:8px;padding:0 16px;background:var(--bg)}
+details.qc summary{padding:12px 0;cursor:pointer;font-weight:600}
+details.qc[open] summary{border-bottom:1px dashed var(--ln)}
+.qc .a{padding:10px 0 14px}
+label.done{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;color:var(--mut);cursor:pointer}
+label.done input{width:20px;height:20px;accent-color:var(--blue);margin:0}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.m{white-space:nowrap}
+.widget{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;margin:4px 0 24px}
+.widget .fig{border:1px solid var(--ln);border-radius:8px;min-height:320px;background:var(--bg)}
+.widget .pan{background:var(--pan);border-color:var(--pan)}
+.widget .eq{font-size:20px;margin:12px 0 4px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;margin-top:6px}
+.chip{flex:none;min-height:44px;min-width:44px;padding:0 12px;border:1px solid var(--ln);border-radius:22px;background:var(--bg);color:var(--ink);font:500 17px 'STIX Two Text',serif;cursor:pointer}
+.chip:hover{border-color:var(--blue)}
+.chip[aria-pressed=true]{background:var(--blue);color:var(--bg);border-color:var(--blue)}
+.btn{min-height:44px;padding:0 18px;border:1px solid var(--blue);border-radius:6px;background:var(--blue);color:var(--bg);font:600 15px Inter,sans-serif;cursor:pointer;margin-top:6px}
+.nx .wrap>p{max-width:70ch}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 32px;margin:20px 0 32px}
+.three div{border-top:2px solid var(--ink);padding-top:12px}
+.three h3{font-size:20px;margin-bottom:6px}
+.three p{font-size:15px}
+.res{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px 32px}
+.res li{padding:10px 0;border-bottom:1px solid var(--ln)}
+.res a{font-weight:600}
+.res span{display:block;font-size:15px;color:var(--mut)}
+.foot{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid var(--ln)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:820px){.hero .wrap,.top .wrap,.bp .wrap,.ph .wrap,.cols,.widget{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:330px}.three{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.route li{border-top:0;border-left:4px solid var(--blue);padding:0 0 18px 24px;margin-left:9px}.route li::before{top:0;left:-13px}.route li.c{border-left-color:var(--red)}}
+@media(max-width:600px){table{font-size:14px}th,td{padding:6px 5px}.widget .fig{min-height:280px}}
+@media(prefers-reduced-motion:reduce){#play{display:none}}
+</style>
+</head>
+<body>
+
+<header class="band top"><div class="wrap">
+<h1>Calculus from scratch</h1>
+<p>The algebra, functions and trig that calculus runs on, then limits, derivatives and integrals. 21 short lessons, each with numbered steps, a worked example and a quick check.</p>
+</div></header>
+
+<nav class="nav" aria-label="Sections">
+<a href="#big">Big picture</a><a href="#algebra">1 Algebra</a><a href="#functions">2 Functions</a><a href="#trig">3 Trig</a><a href="#calculus">4 Calculus</a><a href="#next">What's next</a>
+<span class="prog"><span id="pt">0 of 21 done</span><span class="pbar"><i id="pb"></i></span></span>
+</nav>
+
+<section class="band hero" aria-label="Interactive graph"><div class="wrap">
+<div class="fig"><svg id="hs" role="img" aria-label="Graph of the chosen function with its tangent line, a secant line and area strips"></svg></div>
+<div class="pan">
+<h2>Two questions, one graph</h2>
+<p class="hint" style="margin:0 0 10px">How steep is the curve at a point? How much area has piled up beneath it? Drag across the graph or use the sliders.</p>
+<select id="fn" aria-label="Function to graph">
+<option value="sq">f(x) = x²</option>
+<option value="sin">f(x) = sin x</option>
+<option value="exp">f(x) = eˣ</option>
+<option value="cub">f(x) = x³ − 3x</option>
+</select>
+<div class="ctl"><label for="ra">Point a <output id="o-a">2</output></label><input type="range" id="ra" min="0.05" max="3.3" step="0.01" value="2"></div>
+<div class="ctl"><label for="rh">Gap h for the secant <output id="o-h">1</output></label><input type="range" id="rh" min="0.01" max="1.5" step="0.01" value="1"></div>
+<div class="ctl"><label for="rn">Strips n <output id="o-n">6</output></label><input type="range" id="rn" min="1" max="60" step="1" value="6"></div>
+<ul class="ro">
+<li><i class="sw p"></i><span>Point (a, f(a))</span><b id="r-pt">(2, 4)</b></li>
+<li><i class="sw d"></i><span>Secant slope across h</span><b id="r-sec">5</b></li>
+<li><i class="sw"></i><span>Tangent slope f′(a)</span><b id="r-tan">4</b></li>
+<li><i class="sw a"></i><span>Area from strips</span><b id="r-sum">2.037</b></li>
+<li><i class="sw n"></i><span>Exact area from <span id="r-lo">0</span> to a</span><b id="r-int">2.667</b></li>
+</ul>
+<p class="hint" id="r-gap">Shrink h and raise n to close both gaps.</p>
+</div>
+</div></section>
+
+<section class="band bp" id="big"><div class="wrap">
+<div>
+<h2>Calculus asks two questions about anything that changes</h2>
+<p><b>How fast is it changing right now?</b> That's the derivative: the slope of the red tangent line above. <b>How much has built up so far?</b> That's the integral: the yellow area. Both come from one trick. Zoom in until a curve looks straight, do simple arithmetic there, then let the zoom go on forever. That last step is a limit.</p>
+<p>The Fundamental Theorem of Calculus ties them together: derivatives and integrals undo each other, the way division undoes multiplication.</p>
+<p>You already read derivatives at work. An interface graph in a monitoring tool polls a port's byte counter, subtracts two readings and divides by the poll interval. That's a secant slope, <span class="m">(f(t + h) − f(t)) / h</span>. Poll faster and it closes in on the true rate, the derivative. Add a month of throughput back up and you get total data moved: the integral.</p>
+</div>
+<div class="how">
+<h3>How to use this course</h3>
+<ol>
+<li>Try a part's quick checks first. If you get them all, skip to the next part.</li>
+<li>In each lesson, read the steps, then cover the worked example and do it yourself on paper.</li>
+<li>Do the quick check, then 5 to 10 problems from a practice set (links at the end).</li>
+<li>Tick "Mark done". Progress is saved in this browser.</li>
+</ol>
+<p style="margin:.8em 0 0;font-size:15px">Plan on about 30 minutes a lesson. The prerequisites (Parts 1 to 3) go fast if they're review.</p>
+</div>
+<ol class="route" aria-label="Course route">
+<li><a href="#algebra">Algebra</a><span>Rearrange and simplify without errors</span></li>
+<li><a href="#functions">Functions</a><span>Describe one quantity as a rule of another</span></li>
+<li><a href="#trig">Trig</a><span>Model rotation and waves</span></li>
+<li class="c"><a href="#l41">Limits</a><span>Say exactly what "approaching" means</span></li>
+<li class="c"><a href="#l42">Derivatives</a><span>Rate of change at an instant</span></li>
+<li class="c"><a href="#l45">Integrals</a><span>Total built up from a rate</span></li>
+</ol>
+</div></section>
+
+<!-- PART 1 -->
+<section class="band ph" id="algebra"><div class="wrap">
+<h2>Algebra: the grammar every calculus step is written in</h2>
+<p>Most calculus mistakes are algebra mistakes. These five lessons cover the moves you'll make on nearly every problem: solving, exponents, factoring, fractions and slope.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l11">
+<header><h3><small>1.1</small>Solve an equation by undoing each operation</h3><label class="done"><input type="checkbox" data-id="l11"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> finding a maximum or minimum means setting a derivative equal to zero and solving.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Simplify each side: distribute, then combine like terms.</li>
+<li>Collect the variable on one side by adding or subtracting the same thing on both sides.</li>
+<li>Divide both sides by the number multiplying the variable.</li>
+<li>Check: substitute your answer into the original equation.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4>
+<div class="ln"><span class="m">3(x − 2) + 4 = 2x + 7</span><span class="note">start</span></div>
+<div class="ln"><span class="m">3x − 6 + 4 = 2x + 7</span><span class="note">distribute</span></div>
+<div class="ln"><span class="m">3x − 2 = 2x + 7</span><span class="note">combine</span></div>
+<div class="ln"><span class="m">x = 9</span><span class="note">subtract 2x, add 2</span></div>
+<div class="ln"><span class="m">3(7) + 4 = 25 = 2(9) + 7</span><span class="note">check ✓</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: solve 5x − 3 = 2(x + 6)</summary><div class="a"><span class="m">5x − 3 = 2x + 12 → 3x = 15 → x = 5</span>. Check: both sides equal 22.</div></details>
+</article>
+
+<article class="les" id="l12">
+<header><h3><small>1.2</small>Exponents: one set of rules covers powers, roots and fractions</h3><label class="done"><input type="checkbox" data-id="l12"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> the power rule, the derivative you'll use most, only works on x<sup>n</sup>. Roots and fractions have to be rewritten as powers first.</p>
+<div class="cols">
+<div><h4>Rules</h4>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td class="m">x<sup>a</sup> · x<sup>b</sup> = x<sup>a+b</sup></td><td class="m">x<sup>2</sup> · x<sup>3</sup> = x<sup>5</sup></td></tr>
+<tr><td class="m">x<sup>a</sup> / x<sup>b</sup> = x<sup>a−b</sup></td><td class="m">x<sup>5</sup> / x<sup>2</sup> = x<sup>3</sup></td></tr>
+<tr><td class="m">(x<sup>a</sup>)<sup>b</sup> = x<sup>ab</sup></td><td class="m">(x<sup>2</sup>)<sup>3</sup> = x<sup>6</sup></td></tr>
+<tr><td class="m">x<sup>0</sup> = 1</td><td class="m">7<sup>0</sup> = 1</td></tr>
+<tr><td class="m">x<sup>−n</sup> = 1 / x<sup>n</sup></td><td class="m">x<sup>−2</sup> = 1 / x<sup>2</sup></td></tr>
+<tr><td class="m">x<sup>1/n</sup> = <sup>n</sup>√x</td><td class="m">x<sup>1/2</sup> = √x</td></tr>
+<tr><td class="m">x<sup>m/n</sup> = (<sup>n</sup>√x)<sup>m</sup></td><td class="m">8<sup>2/3</sup> = (∛8)<sup>2</sup> = 4</td></tr>
+</tbody></table></div>
+<h4>Steps to rewrite anything as powers</h4><ol class="steps">
+<li>Turn every root into a fractional power: <span class="m"><sup>n</sup>√x = x<sup>1/n</sup></span>.</li>
+<li>Turn every x in a denominator into a negative power: <span class="m">1/x<sup>n</sup> = x<sup>−n</sup></span>.</li>
+<li>Combine: add exponents when multiplying, subtract when dividing.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4>
+<div class="ln"><span class="m"><span class="fr"><span>3</span><span>√x</span></span> = <span class="fr"><span>3</span><span>x<sup>1/2</sup></span></span></span><span class="note">root to power</span></div>
+<div class="ln"><span class="m">= 3x<sup>−1/2</sup></span><span class="note">move up, flip sign</span></div>
+<p>A second one, combining:</p>
+<div class="ln"><span class="m"><span class="fr"><span>x<sup>2</sup> · √x</span><span>x</span></span> = x<sup>2 + 1/2 − 1</sup></span><span class="note">add, then subtract</span></div>
+<div class="ln"><span class="m">= x<sup>3/2</sup></span><span class="note">ready for the power rule</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: rewrite 4/x³ + ∛(x²) using only powers of x</summary><div class="a"><span class="m">4x<sup>−3</sup> + x<sup>2/3</sup></span></div></details>
+</article>
+
+<article class="les" id="l13">
+<header><h3><small>1.3</small>Factoring undoes multiplication, so you can find zeros and cancel</h3><label class="done"><input type="checkbox" data-id="l13"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> many limits start out as 0/0. Factoring the top and bottom, then cancelling the shared factor, is the standard fix.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Pull out the greatest common factor: <span class="m">3x<sup>2</sup> − 12x = 3x(x − 4)</span>.</li>
+<li>Look for patterns: <span class="m">a<sup>2</sup> − b<sup>2</sup> = (a − b)(a + b)</span> and <span class="m">a<sup>2</sup> + 2ab + b<sup>2</sup> = (a + b)<sup>2</sup></span>.</li>
+<li>For <span class="m">x<sup>2</sup> + bx + c</span>, find two numbers that multiply to c and add to b.</li>
+<li>If nothing works, use the quadratic formula on <span class="m">ax<sup>2</sup> + bx + c = 0</span>:</li>
+</ol>
+<span class="key m">x = <span class="fr"><span>−b ± √(b<sup>2</sup> − 4ac)</span><span>2a</span></span></span>
+</div>
+<div class="ex"><h4>Worked example</h4>
+<div class="ln"><span class="m">x<sup>2</sup> − 5x + 6</span><span class="note">multiply to 6, add to −5</span></div>
+<div class="ln"><span class="m">(x − 2)(x − 3)</span><span class="note">−2 and −3 work</span></div>
+<div class="ln"><span class="m">x = 2 or x = 3</span><span class="note">zeros</span></div>
+<p>When it won't factor easily: <span class="m">2x<sup>2</sup> + 3x − 2 = 0</span></p>
+<div class="ln"><span class="m">b<sup>2</sup> − 4ac = 9 + 16 = 25</span><span class="note">a = 2, b = 3, c = −2</span></div>
+<div class="ln"><span class="m">x = <span class="fr"><span>−3 ± 5</span><span>4</span></span></span><span class="note">√25 = 5</span></div>
+<div class="ln"><span class="m">x = 1/2 or x = −2</span><span class="note">so (2x − 1)(x + 2)</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: factor x² − 9 and x² + 6x + 9</summary><div class="a"><span class="m">(x − 3)(x + 3)</span> and <span class="m">(x + 3)<sup>2</sup></span></div></details>
+</article>
+
+<article class="les" id="l14">
+<header><h3><small>1.4</small>Fractions with variables follow the same rules as numbers</h3><label class="done"><input type="checkbox" data-id="l14"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> the derivative's definition and the quotient rule both produce stacked fractions you have to simplify.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Factor every numerator and denominator.</li>
+<li>To add or subtract, rewrite each fraction over a common denominator.</li>
+<li>Cancel only factors (things multiplied), never terms (things added). <span class="m">(x + 3)/3</span> is not <span class="m">x + 1</span>.</li>
+<li>Note any x that makes a denominator zero. It stays excluded even after cancelling.</li>
+</ol></div>
+<div class="ex"><h4>Worked example</h4>
+<div class="ln"><span class="m"><span class="fr"><span>1</span><span>x + h</span></span> − <span class="fr"><span>1</span><span>x</span></span></span><span class="note">start</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>x</span><span>x(x + h)</span></span> − <span class="fr"><span>x + h</span><span>x(x + h)</span></span></span><span class="note">common denominator</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>x − x − h</span><span>x(x + h)</span></span> = <span class="fr"><span>−h</span><span>x(x + h)</span></span></span><span class="note">subtract the tops</span></div>
+<p>This exact step appears when you differentiate 1/x in lesson 4.2.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: simplify (x² − 4)/(x − 2)</summary><div class="a"><span class="m">(x − 2)(x + 2)/(x − 2) = x + 2</span>, for x ≠ 2.</div></details>
+</article>
+
+<article class="les" id="l15">
+<header><h3><small>1.5</small>Slope is the one idea calculus is built on</h3><label class="done"><input type="checkbox" data-id="l15"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> a derivative is a slope. All of Part 4 is about the slope of a line that just touches a curve.</p>
+<div class="cols">
+<div>
+<span class="key m">m = <span class="fr"><span>y<sub>2</sub> − y<sub>1</sub></span><span>x<sub>2</sub> − x<sub>1</sub></span></span> = <span class="fr"><span>rise</span><span>run</span></span></span>
+<p style="margin-top:12px">Positive slope rises left to right, negative falls, zero is flat, and a vertical line's slope is undefined. Two ways to write a line: slope-intercept <span class="m">y = mx + b</span>, and point-slope <span class="m">y − y<sub>1</sub> = m(x − x<sub>1</sub>)</span>, the form calculus uses for tangent lines.</p>
+<h4>Steps to write a line through two points</h4><ol class="steps">
+<li>Compute the slope m from the two points.</li>
+<li>Put m and either point into point-slope form.</li>
+<li>Solve for y if you want slope-intercept form.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: through (1, 2) and (4, 11)</h4>
+<div class="ln"><span class="m">m = <span class="fr"><span>11 − 2</span><span>4 − 1</span></span> = 3</span><span class="note">rise over run</span></div>
+<div class="ln"><span class="m">y − 2 = 3(x − 1)</span><span class="note">point-slope</span></div>
+<div class="ln"><span class="m">y = 3x − 1</span><span class="note">solve for y</span></div>
+<div class="ln"><span class="m">x = 4 → y = 11</span><span class="note">check ✓</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: the line through (−2, 5) with slope −1/2</summary><div class="a"><span class="m">y − 5 = −½(x + 2) → y = −½x + 4</span></div></details>
+</article>
+
+</div></section>
+
+<!-- PART 2 -->
+<section class="band ph" id="functions"><div class="wrap">
+<h2>Functions: the objects calculus works on</h2>
+<p>A function turns each input into exactly one output. Calculus measures how that output changes, so you need to evaluate, graph, combine and undo functions without thinking twice.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l21">
+<header><h3><small>2.1</small>Evaluate f of anything by substituting the whole input</h3><label class="done"><input type="checkbox" data-id="l21"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> the derivative's definition asks you to compute f(x + h). Clean substitution is the whole skill.</p>
+<div class="cols">
+<div>
+<p>The <b>domain</b> is every input allowed. The usual exclusions: no dividing by zero, no even root of a negative number, no log of zero or a negative. The <b>range</b> is every output the function produces.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Rewrite the rule with empty brackets: <span class="m">f( ) = ( )<sup>2</sup> + 3( )</span>.</li>
+<li>Put the entire input inside every bracket.</li>
+<li>Expand and simplify.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: f(x) = x² + 3x</h4>
+<div class="ln"><span class="m">f(x + h) = (x + h)<sup>2</sup> + 3(x + h)</span><span class="note">substitute</span></div>
+<div class="ln"><span class="m">= x<sup>2</sup> + 2xh + h<sup>2</sup> + 3x + 3h</span><span class="note">expand</span></div>
+<div class="ln"><span class="m">f(x + h) − f(x) = 2xh + h<sup>2</sup> + 3h</span><span class="note">subtract f(x)</span></div>
+<div class="ln"><span class="m">÷ h → 2x + h + 3</span><span class="note">divide by h</span></div>
+<div class="ln"><span class="m">h → 0 gives 2x + 3</span><span class="note">that's the derivative</span></div>
+<p>You just did calculus. Lesson 4.2 explains why it works.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: for f(x) = 2x² − 1, find f(3) and f(a + 1). What's the domain of √(x − 3)/(x − 5)?</summary><div class="a"><span class="m">f(3) = 17</span>; <span class="m">f(a + 1) = 2(a + 1)<sup>2</sup> − 1 = 2a<sup>2</sup> + 4a + 1</span>. Domain: x ≥ 3 and x ≠ 5.</div></details>
+</article>
+
+<article class="les" id="l22">
+<header><h3><small>2.2</small>Transformations: one parent shape, moved and stretched</h3><label class="done"><input type="checkbox" data-id="l22"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> spotting a shifted or stretched parent graph lets you sketch answers fast and catch mistakes in your derivatives and integrals.</p>
+<div class="widget">
+<div class="fig"><svg id="ts" role="img" aria-label="Parent graph dashed and transformed graph solid"></svg></div>
+<div class="pan">
+<h4>Playground</h4>
+<select id="tp" aria-label="Parent function">
+<option value="sq">Parent: x²</option>
+<option value="ab">Parent: |x|</option>
+<option value="rt">Parent: √x</option>
+<option value="sn">Parent: sin x</option>
+<option value="ex">Parent: 2ˣ</option>
+</select>
+<div class="ctl"><label for="ta">Stretch a <output id="o-ta">−2</output></label><input type="range" id="ta" min="-3" max="3" step="0.1" value="-2"></div>
+<div class="ctl"><label for="th">Shift right h <output id="o-th">1</output></label><input type="range" id="th" min="-4" max="4" step="0.1" value="1"></div>
+<div class="ctl"><label for="tk">Shift up k <output id="o-tk">3</output></label><input type="range" id="tk" min="-4" max="4" step="0.1" value="3"></div>
+<p class="eq m" id="teq">y = −2(x − 1)<sup>2</sup> + 3</p>
+<p class="hint" style="margin-top:0">Anchor point <span class="m" id="tkp">(0, 0) → (1, 3)</span></p>
+</div>
+</div>
+<div class="cols">
+<div>
+<span class="key m">y = a · f(x − h) + k</span>
+<h4>Steps to graph it</h4><ol class="steps">
+<li>Identify the parent f: x², |x|, √x, sin x, 2ˣ and so on.</li>
+<li>Shift right by h. Watch the sign: <span class="m">x − 2</span> moves right 2, <span class="m">x + 2</span> moves left 2.</li>
+<li>Stretch vertically by a. If a is negative, flip upside down.</li>
+<li>Shift up by k.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: y = −2(x − 1)² + 3</h4>
+<div class="ln"><span class="m">parent x<sup>2</sup></span><span class="note">a U with vertex (0, 0)</span></div>
+<div class="ln"><span class="m">x − 1</span><span class="note">right 1</span></div>
+<div class="ln"><span class="m">−2</span><span class="note">flip, twice as steep</span></div>
+<div class="ln"><span class="m">+ 3</span><span class="note">up 3</span></div>
+<div class="ln"><span class="m">vertex (1, 3), opens down</span><span class="note">the playground shows this</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: where is the vertex of y = (x + 4)² − 2?</summary><div class="a"><span class="m">(−4, −2)</span>. The + 4 inside moves it left.</div></details>
+</article>
+
+<article class="les" id="l23">
+<header><h3><small>2.3</small>Composition puts one function inside another; an inverse undoes one</h3><label class="done"><input type="checkbox" data-id="l23"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> the chain rule differentiates functions inside functions. Inverses explain why ln undoes eˣ, and where inverse trig comes from.</p>
+<div class="cols">
+<div>
+<p><span class="m">(f ∘ g)(x) = f(g(x))</span>: apply g first, then f. An inverse f<sup>−1</sup> undoes f, so <span class="m">f<sup>−1</sup>(f(x)) = x</span>. Its graph is f's graph mirrored across the line y = x, and it exists only if f never repeats an output.</p>
+<h4>Steps to split a composition</h4><ol class="steps">
+<li>Ask what you'd compute last on a calculator. That's the outer function.</li>
+<li>Whatever sits inside it is the inner function. Call it u.</li>
+</ol>
+<h4>Steps to find an inverse</h4><ol class="steps">
+<li>Write y = f(x).</li>
+<li>Swap x and y.</li>
+<li>Solve for y.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">(3x + 1)<sup>5</sup></span><span class="note">outer u⁵, inner u = 3x + 1</span></div>
+<div class="ln"><span class="m">√(sin x)</span><span class="note">outer √u, inner u = sin x</span></div>
+<p>Inverse of f(x) = 2x + 3:</p>
+<div class="ln"><span class="m">x = 2y + 3</span><span class="note">swap</span></div>
+<div class="ln"><span class="m">f<sup>−1</sup>(x) = <span class="fr"><span>x − 3</span><span>2</span></span></span><span class="note">solve for y</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: what are the outer and inner functions of e^(x²)?</summary><div class="a">Outer <span class="m">e<sup>u</sup></span>, inner <span class="m">u = x<sup>2</sup></span>.</div></details>
+</article>
+
+<article class="les" id="l24">
+<header><h3><small>2.4</small>Exponentials grow by multiplying; logs ask "what power?"</h3><label class="done"><input type="checkbox" data-id="l24"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> eˣ is the one function that is its own derivative, and ln x appears whenever you integrate 1/x.</p>
+<div class="cols">
+<div>
+<p><span class="m">b<sup>x</sup></span> grows when b > 1 and decays when 0 &lt; b &lt; 1. The special base is <span class="m">e ≈ 2.71828</span>. <span class="m">log<sub>b</sub> y = x</span> means <span class="m">b<sup>x</sup> = y</span>, and ln means log base e.</p>
+<div class="scroll"><table>
+<thead><tr><th>Log rule</th><th>In words</th></tr></thead>
+<tbody>
+<tr><td class="m">ln(ab) = ln a + ln b</td><td>products become sums</td></tr>
+<tr><td class="m">ln(a/b) = ln a − ln b</td><td>quotients become differences</td></tr>
+<tr><td class="m">ln(a<sup>n</sup>) = n ln a</td><td>exponents come down</td></tr>
+<tr><td class="m">ln e = 1, ln 1 = 0</td><td>anchor values</td></tr>
+<tr><td class="m">e<sup>ln x</sup> = x, ln(e<sup>x</sup>) = x</td><td>they undo each other</td></tr>
+</tbody></table></div>
+<h4>Steps to solve for an exponent</h4><ol class="steps">
+<li>Isolate the exponential.</li>
+<li>Take ln of both sides.</li>
+<li>Bring the exponent down with <span class="m">ln(a<sup>n</sup>) = n ln a</span>.</li>
+<li>Solve.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: 5e^(2x) = 40</h4>
+<div class="ln"><span class="m">e<sup>2x</sup> = 8</span><span class="note">divide by 5</span></div>
+<div class="ln"><span class="m">2x = ln 8</span><span class="note">ln both sides</span></div>
+<div class="ln"><span class="m">x = ln 8 / 2 ≈ 1.04</span><span class="note">solve</span></div>
+<p>An applied one. A capacitor charges as <span class="m">V = V<sub>0</sub>(1 − e<sup>−t/RC</sup>)</span>. When is it half full?</p>
+<div class="ln"><span class="m">e<sup>−t/RC</sup> = 1/2</span><span class="note">set V = V₀/2</span></div>
+<div class="ln"><span class="m">t/RC = ln 2</span><span class="note">ln, using ln(1/2) = −ln 2</span></div>
+<div class="ln"><span class="m">t ≈ 0.69 RC</span><span class="note">about 0.7 time constants</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: solve 2ˣ = 20</summary><div class="a"><span class="m">x ln 2 = ln 20 → x = ln 20 / ln 2 ≈ 4.32</span></div></details>
+</article>
+
+</div></section>
+
+<!-- PART 3 -->
+<section class="band ph" id="trig"><div class="wrap">
+<h2>Trigonometry: the math of rotation and waves</h2>
+<p>Sine and cosine describe anything that cycles: AC voltage, radio signals, a spinning motor. Calculus uses them constantly, and always in radians.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l31">
+<header><h3><small>3.1</small>Radians measure an angle by the arc it sweeps</h3><label class="done"><input type="checkbox" data-id="l31"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> the derivative of sin x is cos x only when x is in radians. Calculus uses radians everywhere.</p>
+<div class="cols">
+<div>
+<p>One radian is the angle whose arc is as long as the radius. A full turn is <span class="m">2π</span> radians, so <span class="m">π rad = 180°</span>.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Degrees to radians: multiply by <span class="m">π/180</span>.</li>
+<li>Radians to degrees: multiply by <span class="m">180/π</span>.</li>
+<li>Reduce the fraction. Leave π in the answer.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">60° × π/180 = π/3</span><span class="note">60/180 = 1/3</span></div>
+<div class="ln"><span class="m">3π/4 × 180/π = 135°</span><span class="note">π cancels</span></div>
+<div class="ln"><span class="m">30° = π/6, 45° = π/4, 90° = π/2</span><span class="note">worth memorizing</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: convert 225° to radians</summary><div class="a"><span class="m">225π/180 = 5π/4</span></div></details>
+</article>
+
+<article class="les" id="l32">
+<header><h3><small>3.2</small>On the unit circle, cos θ is x and sin θ is y</h3><label class="done"><input type="checkbox" data-id="l32"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> every trig value you'll need comes from this one picture, and it shows why sine is a wave.</p>
+<div class="widget">
+<div class="fig"><svg id="us" role="img" aria-label="Unit circle with a point at angle theta, and the sine wave it traces"></svg></div>
+<div class="pan">
+<h4>Turn the angle</h4>
+<div class="ctl"><label for="rt">Angle θ <output id="o-t">π/3</output></label><input type="range" id="rt" min="0" max="6.2832" step="0.001" value="1.047"></div>
+<div class="chips" id="chips" aria-label="Special angles"></div>
+<button class="btn" id="play" type="button">Play</button>
+<ul class="ro">
+<li><i class="sw n"></i><span>θ</span><b id="u-t">1.047 rad</b></li>
+<li><i class="sw b"></i><span>cos θ (x)</span><b id="u-c">1/2</b></li>
+<li><i class="sw r"></i><span>sin θ (y)</span><b id="u-s">√3/2</b></li>
+<li><i class="sw n"></i><span>tan θ = sin θ / cos θ</span><b id="u-n">√3</b></li>
+</ul>
+</div>
+</div>
+<div class="cols">
+<div>
+<span class="key m">point at angle θ = (cos θ, sin θ)</span>
+<div class="scroll" style="margin-top:12px"><table>
+<thead><tr><th>θ</th><th>0</th><th>π/6</th><th>π/4</th><th>π/3</th><th>π/2</th></tr></thead>
+<tbody>
+<tr><th>sin</th><td class="m">0</td><td class="m">1/2</td><td class="m">√2/2</td><td class="m">√3/2</td><td class="m">1</td></tr>
+<tr><th>cos</th><td class="m">1</td><td class="m">√3/2</td><td class="m">√2/2</td><td class="m">1/2</td><td class="m">0</td></tr>
+<tr><th>tan</th><td class="m">0</td><td class="m">√3/3</td><td class="m">1</td><td class="m">√3</td><td>undefined</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Signs by quadrant, counterclockwise from the upper right: all positive, then only sin, then only tan, then only cos. Mnemonic: All Students Take Calculus.</p>
+<h4>Steps for any special angle</h4><ol class="steps">
+<li>Find the reference angle: the angle between the radius and the nearest x-axis.</li>
+<li>Read its value from the table.</li>
+<li>Attach the sign for the quadrant the angle lands in.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">sin(5π/6)</span><span class="note">quadrant II</span></div>
+<div class="ln"><span class="m">reference π − 5π/6 = π/6</span><span class="note">distance to the x-axis</span></div>
+<div class="ln"><span class="m">= +1/2</span><span class="note">sin is positive in II</span></div>
+<div class="ln"><span class="m">cos(4π/3)</span><span class="note">quadrant III</span></div>
+<div class="ln"><span class="m">reference 4π/3 − π = π/3</span><span class="note">past the negative x-axis</span></div>
+<div class="ln"><span class="m">= −1/2</span><span class="note">cos is negative in III</span></div>
+<p>Click 5π/6 and 4π/3 in the panel to confirm both.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: cos(7π/4)</summary><div class="a">Quadrant IV, reference π/4, cosine positive: <span class="m">√2/2</span>.</div></details>
+</article>
+
+<article class="les" id="l33">
+<header><h3><small>3.3</small>Right triangles: SOH CAH TOA</h3><label class="done"><input type="checkbox" data-id="l33"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> word problems, related rates and trig substitution in Calculus II all start from a labeled triangle.</p>
+<div class="cols">
+<div>
+<span class="key m">sin θ = <span class="fr"><span>opp</span><span>hyp</span></span>&emsp;cos θ = <span class="fr"><span>adj</span><span>hyp</span></span>&emsp;tan θ = <span class="fr"><span>opp</span><span>adj</span></span></span>
+<p style="margin-top:12px">The other three are reciprocals: <span class="m">csc θ = 1/sin θ</span>, <span class="m">sec θ = 1/cos θ</span>, <span class="m">cot θ = 1/tan θ</span>. Pythagoras links the sides: <span class="m">a<sup>2</sup> + b<sup>2</sup> = c<sup>2</sup></span>.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Label the sides opposite, adjacent and hypotenuse, relative to your angle.</li>
+<li>Pick the ratio that links the side you know to the side you want.</li>
+<li>Solve. Set the calculator to degree mode for degree angles.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: a 10 ft ladder at 70° to the ground</h4>
+<div class="ln"><span class="m">sin 70° = height / 10</span><span class="note">height is opposite</span></div>
+<div class="ln"><span class="m">height = 10 sin 70° ≈ 9.40 ft</span><span class="note">solve</span></div>
+<div class="ln"><span class="m">base = 10 cos 70° ≈ 3.42 ft</span><span class="note">base is adjacent</span></div>
+<div class="ln"><span class="m">9.40<sup>2</sup> + 3.42<sup>2</sup> ≈ 100</span><span class="note">Pythagoras check ✓</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: hypotenuse 13, adjacent side 5. What is tan θ?</summary><div class="a">Opposite <span class="m">= √(169 − 25) = 12</span>, so <span class="m">tan θ = 12/5</span>.</div></details>
+</article>
+
+<article class="les" id="l34">
+<header><h3><small>3.4</small>Sine waves: amplitude, period, shift and midline</h3><label class="done"><input type="checkbox" data-id="l34"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> oscillating signals in physics and electronics are sine waves, and you'll differentiate and integrate them constantly.</p>
+<div class="cols">
+<div>
+<span class="key m">y = A sin(B(x − C)) + D</span>
+<p style="margin-top:12px">Amplitude <span class="m">|A|</span>, period <span class="m">2π/B</span>, shifted right by C, midline <span class="m">y = D</span>. To see it move, pick "Parent: sin x" in the lesson 2.2 playground: a plays the part of A, h of C and k of D.</p>
+<h4>Steps to read a sine graph</h4><ol class="steps">
+<li>Midline: <span class="m">D = (max + min)/2</span>.</li>
+<li>Amplitude: <span class="m">A = (max − min)/2</span>.</li>
+<li>Measure one period, peak to peak, then <span class="m">B = 2π/period</span>.</li>
+<li>C is where the wave crosses its midline going up.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: y = 3 sin(2x) + 1</h4>
+<div class="ln"><span class="m">amplitude 3</span><span class="note">A = 3</span></div>
+<div class="ln"><span class="m">period 2π/2 = π</span><span class="note">B = 2</span></div>
+<div class="ln"><span class="m">midline y = 1, range −2 to 4</span><span class="note">1 ± 3</span></div>
+<p>An applied one. US mains is 120 V RMS at 60 Hz, which peaks at <span class="m">120√2 ≈ 170 V</span>:</p>
+<div class="ln"><span class="m">v(t) = 170 sin(120πt)</span><span class="note">B = 2π × 60</span></div>
+<div class="ln"><span class="m">period = 1/60 s ≈ 16.7 ms</span><span class="note">2π/B</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: what is the period of y = sin(πx/4)?</summary><div class="a"><span class="m">2π ÷ (π/4) = 8</span></div></details>
+</article>
+
+<article class="les" id="l35">
+<header><h3><small>3.5</small>Identities are rewriting tools</h3><label class="done"><input type="checkbox" data-id="l35"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> many integrals only become doable after an identity swap, such as replacing sin²x with (1 − cos 2x)/2.</p>
+<div class="cols">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Family</th><th>Identities</th></tr></thead>
+<tbody>
+<tr><td>Pythagorean</td><td class="m">sin<sup>2</sup>θ + cos<sup>2</sup>θ = 1<br>1 + tan<sup>2</sup>θ = sec<sup>2</sup>θ</td></tr>
+<tr><td>Double angle</td><td class="m">sin 2θ = 2 sin θ cos θ<br>cos 2θ = cos<sup>2</sup>θ − sin<sup>2</sup>θ = 1 − 2 sin<sup>2</sup>θ</td></tr>
+<tr><td>Power reducing</td><td class="m">sin<sup>2</sup>θ = (1 − cos 2θ)/2<br>cos<sup>2</sup>θ = (1 + cos 2θ)/2</td></tr>
+<tr><td>Even and odd</td><td class="m">sin(−θ) = −sin θ<br>cos(−θ) = cos θ</td></tr>
+</tbody></table></div>
+<h4>Steps to simplify or prove</h4><ol class="steps">
+<li>Start from the messier side.</li>
+<li>Rewrite everything in sin and cos.</li>
+<li>Look for <span class="m">sin<sup>2</sup>θ + cos<sup>2</sup>θ</span> or a double angle to collapse.</li>
+<li>Simplify until both sides match.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m"><span class="fr"><span>1 − cos<sup>2</sup>θ</span><span>sin θ</span></span> = <span class="fr"><span>sin<sup>2</sup>θ</span><span>sin θ</span></span></span><span class="note">Pythagorean</span></div>
+<div class="ln"><span class="m">= sin θ</span><span class="note">cancel one sin θ</span></div>
+<div class="ln"><span class="m">tan θ cos θ = <span class="fr"><span>sin θ</span><span>cos θ</span></span> · cos θ</span><span class="note">rewrite tan</span></div>
+<div class="ln"><span class="m">= sin θ</span><span class="note">cancel cos θ</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: simplify sec²θ − tan²θ</summary><div class="a"><span class="m">1</span>. It's the second Pythagorean identity rearranged.</div></details>
+</article>
+
+</div></section>
+
+<!-- PART 4 -->
+<section class="band ph" id="calculus"><div class="wrap">
+<h2>Calculus: limits, derivatives and integrals</h2>
+<p>Limits make "infinitely close" precise. Derivatives use a limit to get an instantaneous rate. Integrals use a limit to add up infinitely many thin pieces. The graph at the top of the page runs all three.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l41">
+<header><h3><small>4.1</small>A limit is the value a function heads toward</h3><label class="done"><input type="checkbox" data-id="l41"> Mark done</label></header>
+<p class="why"><b>Why calculus needs it:</b> derivatives and integrals are both defined as limits. A limit lets you talk about h = 0 without ever dividing by zero.</p>
+<div class="cols">
+<div>
+<span class="key m"><span class="lim">lim<small>x→a</small></span> f(x) = L</span>
+<p style="margin-top:12px">This means f(x) gets as close to L as you like once x is close enough to a, without x ever equaling a. The value f(a) doesn't matter and needn't exist. The limit exists only if the left-hand and right-hand limits agree. f is <b>continuous</b> at a when the limit equals f(a): no holes, jumps or blow-ups.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Substitute x = a. A real number? That's the limit.</li>
+<li>Got 0/0? Factor and cancel, or multiply by the conjugate, then substitute again.</li>
+<li>Got a nonzero number over 0? It's a vertical asymptote. Check the sign on each side for +∞, −∞ or no limit.</li>
+<li>x → ∞ on a fraction? Divide top and bottom by the highest power of x in the denominator.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m"><span class="lim">lim<small>x→3</small></span> <span class="fr"><span>x<sup>2</sup> − 9</span><span>x − 3</span></span></span><span class="note">substitution gives 0/0</span></div>
+<div class="ln"><span class="m">= <span class="lim">lim<small>x→3</small></span> <span class="fr"><span>(x − 3)(x + 3)</span><span>x − 3</span></span> = <span class="lim">lim<small>x→3</small></span> (x + 3)</span><span class="note">factor, cancel</span></div>
+<div class="ln"><span class="m">= 6</span><span class="note">substitute again</span></div>
+<div class="ln"><span class="m"><span class="lim">lim<small>x→∞</small></span> <span class="fr"><span>3x<sup>2</sup> + 1</span><span>5x<sup>2</sup> − x</span></span> = <span class="lim">lim<small>x→∞</small></span> <span class="fr"><span>3 + 1/x<sup>2</sup></span><span>5 − 1/x</span></span></span><span class="note">divide by x²</span></div>
+<div class="ln"><span class="m">= 3/5</span><span class="note">1/x terms vanish</span></div>
+<p>One limit worth knowing by heart, with x in radians:</p>
+<div class="scroll"><table>
+<thead><tr><th>x</th><th>0.5</th><th>0.1</th><th>0.01</th><th>→ 0</th></tr></thead>
+<tbody><tr><th>sin x / x</th><td class="m">0.9589</td><td class="m">0.99833</td><td class="m">0.99998</td><td class="m">1</td></tr></tbody></table></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find the limit as x → 0 of (√(x + 4) − 2)/x</summary><div class="a">Multiply top and bottom by the conjugate <span class="m">√(x + 4) + 2</span>: the top becomes <span class="m">x + 4 − 4 = x</span>, so the fraction is <span class="m">1/(√(x + 4) + 2)</span>, which goes to <span class="m">1/4</span>.</div></details>
+</article>
+
+<article class="les" id="l42">
+<header><h3><small>4.2</small>The derivative is the slope of the tangent line</h3><label class="done"><input type="checkbox" data-id="l42"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> this is the central idea, the slope of a curve at a single point. The graph at the top shows it live.</p>
+<div class="cols">
+<div>
+<span class="key m">f′(x) = <span class="lim">lim<small>h→0</small></span> <span class="fr"><span>f(x + h) − f(x)</span><span>h</span></span></span>
+<p style="margin-top:12px">The fraction is the slope of a secant line through two points a distance h apart. As h shrinks, the secant swings onto the tangent. f′(x) is also the instantaneous rate of change: velocity if f is position, current if f is charge, throughput if f is a byte counter. <span class="m">f′(x)</span>, <span class="m">dy/dx</span> and <span class="m">d/dx f(x)</span> all mean the same thing.</p>
+<h4>Steps from the definition</h4><ol class="steps">
+<li>Write out f(x + h).</li>
+<li>Subtract f(x). Every term without an h should cancel.</li>
+<li>Factor h out of the top and cancel it with the h underneath.</li>
+<li>Let h → 0.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: f(x) = x²</h4>
+<div class="ln"><span class="m"><span class="fr"><span>(x + h)<sup>2</sup> − x<sup>2</sup></span><span>h</span></span></span><span class="note">set up</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>x<sup>2</sup> + 2xh + h<sup>2</sup> − x<sup>2</sup></span><span>h</span></span> = <span class="fr"><span>2xh + h<sup>2</sup></span><span>h</span></span></span><span class="note">expand, cancel x²</span></div>
+<div class="ln"><span class="m">= 2x + h</span><span class="note">cancel h</span></div>
+<div class="ln"><span class="m">f′(x) = 2x</span><span class="note">h → 0</span></div>
+<p>So at x = 2 the slope is 4. On the top graph, pick x², set a = 2 and slide h down toward 0: the secant slope closes in on 4.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: use the definition on f(x) = 1/x (lesson 1.4 does the hard step)</summary><div class="a">The top is <span class="m">−h / (x(x + h))</span>. Divide by h to get <span class="m">−1/(x(x + h))</span>, then let h → 0: <span class="m">f′(x) = −1/x<sup>2</sup></span>.</div></details>
+</article>
+
+<article class="les" id="l43">
+<header><h3><small>4.3</small>Derivative rules: the shortcuts you'll use every day</h3><label class="done"><input type="checkbox" data-id="l43"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> nobody uses the limit definition day to day. These rules handle every function built from the pieces in Parts 1 to 3.</p>
+<div class="scroll"><table>
+<thead><tr><th>Rule</th><th>Formula</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>Constant</td><td class="m">(c)′ = 0</td><td class="m">(7)′ = 0</td></tr>
+<tr><td>Power</td><td class="m">(x<sup>n</sup>)′ = n x<sup>n−1</sup></td><td class="m">(x<sup>5</sup>)′ = 5x<sup>4</sup></td></tr>
+<tr><td>Sum and multiple</td><td class="m">(af + bg)′ = af′ + bg′</td><td class="m">(3x<sup>2</sup> + x)′ = 6x + 1</td></tr>
+<tr><td>Product</td><td class="m">(fg)′ = f′g + fg′</td><td class="m">(x<sup>2</sup> sin x)′ = 2x sin x + x<sup>2</sup> cos x</td></tr>
+<tr><td>Quotient</td><td class="m">(f/g)′ = (f′g − fg′)/g<sup>2</sup></td><td class="m">(sin x / x)′ = (x cos x − sin x)/x<sup>2</sup></td></tr>
+<tr><td>Chain</td><td class="m">(f(g(x)))′ = f′(g(x)) · g′(x)</td><td class="m">((3x + 1)<sup>5</sup>)′ = 5(3x + 1)<sup>4</sup> · 3</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div>
+<h4>Derivatives to memorize</h4>
+<div class="scroll"><table>
+<thead><tr><th>f(x)</th><th>f′(x)</th><th>f(x)</th><th>f′(x)</th></tr></thead>
+<tbody>
+<tr><td class="m">sin x</td><td class="m">cos x</td><td class="m">e<sup>x</sup></td><td class="m">e<sup>x</sup></td></tr>
+<tr><td class="m">cos x</td><td class="m">−sin x</td><td class="m">a<sup>x</sup></td><td class="m">a<sup>x</sup> ln a</td></tr>
+<tr><td class="m">tan x</td><td class="m">sec<sup>2</sup>x</td><td class="m">ln x</td><td class="m">1/x</td></tr>
+</tbody></table></div>
+<h4>Steps for any derivative</h4><ol class="steps">
+<li>Rewrite roots and fractions as powers (lesson 1.2).</li>
+<li>Find the outermost structure: a sum, a product, a quotient or a composition?</li>
+<li>Apply that rule, then differentiate each piece with the rules again.</li>
+<li>Simplify or factor if you'll set the result to zero.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">4x<sup>3</sup> − 2√x + 7</span><span class="note">start</span></div>
+<div class="ln"><span class="m">= 4x<sup>3</sup> − 2x<sup>1/2</sup> + 7</span><span class="note">root to power</span></div>
+<div class="ln"><span class="m">→ 12x<sup>2</sup> − x<sup>−1/2</sup> + 0</span><span class="note">power rule on each term</span></div>
+<div class="ln"><span class="m">= 12x<sup>2</sup> − 1/√x</span><span class="note">tidy</span></div>
+<div class="ln"><span class="m">e<sup>x²</sup></span><span class="note">chain: outer eᵘ, inner x²</span></div>
+<div class="ln"><span class="m">→ e<sup>x²</sup> · 2x</span><span class="note">outer′ at inner, times inner′</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: differentiate sin(x³) and x/(x + 1)</summary><div class="a"><span class="m">cos(x<sup>3</sup>) · 3x<sup>2</sup></span>, and <span class="m">((x + 1) − x)/(x + 1)<sup>2</sup> = 1/(x + 1)<sup>2</sup></span>.</div></details>
+</article>
+
+<article class="les" id="l44">
+<header><h3><small>4.4</small>Derivatives find the best value, describe motion and reveal shape</h3><label class="done"><input type="checkbox" data-id="l44"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> this is what derivatives are for. You can find a maximum, a velocity or a graph's shape without plotting anything.</p>
+<div class="cols">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>If</th><th>Then the graph</th></tr></thead>
+<tbody>
+<tr><td class="m">f′ > 0</td><td>rises</td></tr>
+<tr><td class="m">f′ &lt; 0</td><td>falls</td></tr>
+<tr><td class="m">f′ = 0</td><td>is flat there: a possible max or min</td></tr>
+<tr><td class="m">f″ > 0</td><td>is concave up, like a cup</td></tr>
+<tr><td class="m">f″ &lt; 0</td><td>is concave down, like a cap</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">For motion: position <span class="m">s(t)</span>, velocity <span class="m">v = s′</span>, acceleration <span class="m">a = v′</span>. Tangent line at x = a: <span class="m">y − f(a) = f′(a)(x − a)</span>.</p>
+<h4>Steps for optimization</h4><ol class="steps">
+<li>Write the quantity to maximize or minimize as a function of one variable.</li>
+<li>Differentiate, set the derivative to zero, and solve.</li>
+<li>Test each critical point and any endpoints. A negative second derivative means a max.</li>
+<li>Answer the question that was asked, with units.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: 100 m of fence, three sides of a pen against a barn</h4>
+<div class="ln"><span class="m">width x, length 100 − 2x</span><span class="note">two widths, one length</span></div>
+<div class="ln"><span class="m">A(x) = x(100 − 2x) = 100x − 2x<sup>2</sup></span><span class="note">one variable</span></div>
+<div class="ln"><span class="m">A′(x) = 100 − 4x = 0 → x = 25</span><span class="note">critical point</span></div>
+<div class="ln"><span class="m">A″ = −4 &lt; 0</span><span class="note">so it's a max</span></div>
+<div class="ln"><span class="m">25 m × 50 m = 1250 m<sup>2</sup></span><span class="note">answer</span></div>
+<p>Tangent to y = x² at x = 3:</p>
+<div class="ln"><span class="m">y − 9 = 6(x − 3) → y = 6x − 9</span><span class="note">slope f′(3) = 6</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: position s(t) = t³ − 6t² + 9t. When is the velocity zero?</summary><div class="a"><span class="m">v = 3t<sup>2</sup> − 12t + 9 = 3(t − 1)(t − 3)</span>, so at t = 1 and t = 3.</div></details>
+</article>
+
+<article class="les" id="l45">
+<header><h3><small>4.5</small>An integral adds up thin strips: area and accumulation</h3><label class="done"><input type="checkbox" data-id="l45"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> integrals turn a rate back into a total: velocity into distance, current into charge, throughput into data transferred.</p>
+<div class="cols">
+<div>
+<span class="key m">∫<span class="lm"><span>b</span><span>a</span></span> f(x) dx = <span class="lim">lim<small>n→∞</small></span> Σ f(x<sub>i</sub>) Δx,&ensp;Δx = <span class="fr"><span>b − a</span><span>n</span></span></span>
+<p style="margin-top:12px">Slice the region into n strips, treat each as a rectangle, add them. More strips give a better answer, and the limit is exact. Area below the x-axis counts as negative; try x³ − 3x on the top graph to see it.</p>
+<h4>Steps for a Riemann sum by hand</h4><ol class="steps">
+<li>Strip width: <span class="m">Δx = (b − a)/n</span>.</li>
+<li>List the left endpoints: <span class="m">a, a + Δx, a + 2Δx, …</span></li>
+<li>Evaluate f at each one.</li>
+<li>Add them up and multiply by Δx.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: ∫ x² from 0 to 2, with n = 4</h4>
+<div class="ln"><span class="m">Δx = (2 − 0)/4 = 0.5</span><span class="note">strip width</span></div>
+<div class="ln"><span class="m">x = 0, 0.5, 1, 1.5</span><span class="note">left endpoints</span></div>
+<div class="ln"><span class="m">f = 0, 0.25, 1, 2.25</span><span class="note">heights</span></div>
+<div class="ln"><span class="m">(0 + 0.25 + 1 + 2.25) × 0.5 = 1.75</span><span class="note">sum × width</span></div>
+<div class="ln"><span class="m">exact: 8/3 ≈ 2.667</span><span class="note">from lesson 4.6</span></div>
+<p>Left strips undershoot a rising curve. On the top graph, choose x², set a = 2 and raise n to watch 1.75 climb toward 2.667.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: a battery supplies 2 A for 3 hours, then 1 A for 2 hours. How much charge did it deliver?</summary><div class="a">Charge is the area under the current graph: <span class="m">2 × 3 + 1 × 2 = 8 Ah</span>.</div></details>
+</article>
+
+<article class="les" id="l46">
+<header><h3><small>4.6</small>The Fundamental Theorem: integrate by undoing a derivative</h3><label class="done"><input type="checkbox" data-id="l46"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> it makes integrals computable. Instead of adding infinitely many strips, you find a function whose derivative is f.</p>
+<div class="cols">
+<div>
+<span class="key m">If F′ = f, then ∫<span class="lm"><span>b</span><span>a</span></span> f(x) dx = F(b) − F(a)</span>
+<p style="margin-top:12px">F is an <b>antiderivative</b> of f. The indefinite integral <span class="m">∫ f(x) dx = F(x) + C</span> carries a + C because constants vanish when you differentiate. The theorem's other half: the area from a fixed start up to x grows at rate f(x). Drag the top graph and watch the exact area change fastest where the curve is highest.</p>
+<div class="scroll"><table>
+<thead><tr><th>Integral</th><th>Result</th></tr></thead>
+<tbody>
+<tr><td class="m">∫ x<sup>n</sup> dx</td><td class="m">x<sup>n+1</sup>/(n + 1) + C,&ensp;n ≠ −1</td></tr>
+<tr><td class="m">∫ 1/x dx</td><td class="m">ln|x| + C</td></tr>
+<tr><td class="m">∫ e<sup>x</sup> dx</td><td class="m">e<sup>x</sup> + C</td></tr>
+<tr><td class="m">∫ sin x dx</td><td class="m">−cos x + C</td></tr>
+<tr><td class="m">∫ cos x dx</td><td class="m">sin x + C</td></tr>
+<tr><td class="m">∫ sec<sup>2</sup>x dx</td><td class="m">tan x + C</td></tr>
+</tbody></table></div>
+<h4>Steps for a definite integral</h4><ol class="steps">
+<li>Rewrite as a sum of powers and standard functions.</li>
+<li>Find an antiderivative F. Check it by differentiating.</li>
+<li>Compute F(b) − F(a). No + C needed.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">∫<span class="lm"><span>2</span><span>0</span></span> x<sup>2</sup> dx = [x<sup>3</sup>/3]<span class="lm"><span>2</span><span>0</span></span></span><span class="note">power rule backwards</span></div>
+<div class="ln"><span class="m">= 8/3 − 0 = 8/3</span><span class="note">matches the strips' limit</span></div>
+<div class="ln"><span class="m">∫<span class="lm"><span>π</span><span>0</span></span> sin x dx = [−cos x]<span class="lm"><span>π</span><span>0</span></span></span><span class="note">antiderivative</span></div>
+<div class="ln"><span class="m">= (−cos π) − (−cos 0) = 1 + 1 = 2</span><span class="note">cos π = −1, cos 0 = 1</span></div>
+<p>One hump of a sine wave has area exactly 2. Pick sin x on the top graph and drag a to π ≈ 3.14 to see it.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∫ 3√x dx from 1 to 4</summary><div class="a"><span class="m">3x<sup>1/2</sup> → 2x<sup>3/2</sup></span>, so <span class="m">2(4)<sup>3/2</sup> − 2(1)<sup>3/2</sup> = 16 − 2 = 14</span>.</div></details>
+</article>
+
+<article class="les" id="l47">
+<header><h3><small>4.7</small>u-substitution runs the chain rule backwards</h3><label class="done"><input type="checkbox" data-id="l47"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> it handles most integrals with a function inside another function, which is most of the integrals you'll meet early on.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Choose u as the inner function, ideally one whose derivative also appears in the integral.</li>
+<li>Compute <span class="m">du = u′(x) dx</span>.</li>
+<li>Rewrite the whole integral in u and du. No x may remain.</li>
+<li>Integrate, then put x back. For a definite integral, convert the limits to u-values instead.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">∫ 2x cos(x<sup>2</sup>) dx</span><span class="note">u = x², du = 2x dx</span></div>
+<div class="ln"><span class="m">= ∫ cos u du = sin u + C</span><span class="note">rewrite, integrate</span></div>
+<div class="ln"><span class="m">= sin(x<sup>2</sup>) + C</span><span class="note">put x back</span></div>
+<div class="ln"><span class="m">∫ x(x<sup>2</sup> + 1)<sup>4</sup> dx</span><span class="note">u = x² + 1, so x dx = du/2</span></div>
+<div class="ln"><span class="m">= ½ ∫ u<sup>4</sup> du = u<sup>5</sup>/10 + C</span><span class="note">rewrite, integrate</span></div>
+<div class="ln"><span class="m">= (x<sup>2</sup> + 1)<sup>5</sup>/10 + C</span><span class="note">put x back</span></div>
+<p>Check by differentiating: <span class="m">5(x<sup>2</sup> + 1)<sup>4</sup> · 2x / 10 = x(x<sup>2</sup> + 1)<sup>4</sup></span> ✓</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∫ (ln x)/x dx</summary><div class="a">Let <span class="m">u = ln x</span>, so <span class="m">du = dx/x</span>: <span class="m">∫ u du = (ln x)<sup>2</sup>/2 + C</span>.</div></details>
+</article>
+
+</div></section>
+
+<section class="band ph nx" id="next"><div class="wrap">
+<h2>Where calculus goes after lesson 4.7</h2>
+<p>These 21 lessons cover the core of Calculus I. Here's what comes next, in the order most courses teach it.</p>
+<div class="three">
+<div><h3>Rest of Calculus I</h3><p>Implicit differentiation, related rates, L'Hôpital's rule for tricky limits, curve sketching with f′ and f″, and the Mean Value Theorem.</p></div>
+<div><h3>Calculus II</h3><p>Integration by parts, trig substitution, partial fractions, improper integrals, then sequences and series, including Taylor series that turn functions into polynomials.</p></div>
+<div><h3>Calculus III and beyond</h3><p>Partial derivatives, double and triple integrals, vector fields. Then differential equations, which model RC circuits, battery discharge and cooling.</p></div>
+</div>
+<h3 style="font-size:20px;margin-bottom:8px">Practice and deeper explanations</h3>
+<ul class="res">
+<li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx">Paul's Online Math Notes</a><span>Worked practice problems for every lesson here</span></li>
+<li><a href="https://www.3blue1brown.com/topics/calculus">3Blue1Brown: Essence of Calculus</a><span>Visual intuition for derivatives and integrals</span></li>
+<li><a href="https://www.youtube.com/@ProfessorLeonard">Professor Leonard</a><span>Full-length lectures, slow and thorough</span></li>
+<li><a href="https://openstax.org/details/books/calculus-volume-1">OpenStax Calculus Volume 1</a><span>Free textbook with exercises and answers</span></li>
+<li><a href="https://www.khanacademy.org/math/calculus-1">Khan Academy Calculus 1</a><span>Short videos with instant-feedback exercises</span></li>
+</ul>
+</div></section>
+
+<footer class="band foot"><div class="wrap">"Mark done" ticks are saved in this browser only.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const TAU=2*Math.PI;
+const fmt=(v,d=3)=>{if(!isFinite(v))return'undefined';if(Math.abs(v)<5e-10)v=0;let s=v.toFixed(d);if(s.includes('.'))s=s.replace(/0+$/,'').replace(/\.$/,'');if(s==='-0')s='0';return s.replace('-','−')};
+const f1=n=>n.toFixed(1);
+const nice=r=>{const raw=r/8,p=10**Math.floor(Math.log10(raw)),m=raw/p;return(m<1.5?1:m<3.5?2:m<7.5?5:10)*p};
+const frame=(svg,v,pd)=>{const W=svg.clientWidth,H=svg.clientHeight,L=pd[3],R=W-pd[1],T=pd[0],B=H-pd[2];return{W,H,L,R,T,B,X:x=>L+(x-v.x0)/(v.x1-v.x0)*(R-L),Y:y=>T+(v.y1-y)/(v.y1-v.y0)*(B-T)}};
+const grid=(F,v,id)=>{
+  const sx=nice(v.x1-v.x0),sy=nice(v.y1-v.y0),skip=F.W<520?2:1;
+  let g=`<defs><clipPath id="${id}"><rect x="${f1(F.L)}" y="${f1(F.T)}" width="${f1(F.R-F.L)}" height="${f1(F.B-F.T)}"/></clipPath></defs>`;
+  for(let i=Math.ceil(v.x0/sx-1e-9);i*sx<=v.x1+1e-9;i++){const x=i*sx,X=f1(F.X(x));g+=`<line class="g" x1="${X}" x2="${X}" y1="${f1(F.T)}" y2="${f1(F.B)}"/>`;if(i%skip===0)g+=`<text class="tk" x="${X}" y="${f1(F.B+18)}" text-anchor="middle">${fmt(x)}</text>`}
+  for(let i=Math.ceil(v.y0/sy-1e-9);i*sy<=v.y1+1e-9;i++){const y=i*sy,Y=F.Y(y);g+=`<line class="g" x1="${f1(F.L)}" x2="${f1(F.R)}" y1="${f1(Y)}" y2="${f1(Y)}"/>`;if(i%skip===0&&Y<F.B-6)g+=`<text class="tk" x="${f1(F.L-6)}" y="${f1(Y+4)}" text-anchor="end">${fmt(y)}</text>`}
+  if(v.x0<0&&v.x1>0){const X=f1(F.X(0));g+=`<line class="ax" x1="${X}" x2="${X}" y1="${f1(F.T)}" y2="${f1(F.B)}"/>`}
+  if(v.y0<0&&v.y1>0){const Y=f1(F.Y(0));g+=`<line class="ax" x1="${f1(F.L)}" x2="${f1(F.R)}" y1="${Y}" y2="${Y}"/>`}
+  return g};
+const curve=(F,v,f,n=400)=>{let d='',pen=false;const lim=(v.y1-v.y0)*4;for(let i=0;i<=n;i++){const x=v.x0+(v.x1-v.x0)*i/n,y=f(x);if(!isFinite(y)||y>v.y1+lim||y<v.y0-lim){pen=false;continue}d+=(pen?'L':'M')+f1(F.X(x))+','+f1(F.Y(y));pen=true}return d};
+const seg=(x0,y0,x1,y1,c)=>`<line class="${c}" x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}"/>`;
+
+/* hero: tangent, secant, Riemann strips */
+const P={
+  sq:{f:x=>x*x,d:x=>2*x,F:x=>x**3/3,x0:-0.6,x1:3.6,y0:-1.5,y1:13,lo:0,a:2},
+  sin:{f:Math.sin,d:Math.cos,F:x=>-Math.cos(x),x0:-0.6,x1:6.8,y0:-1.7,y1:1.7,lo:0,a:1},
+  exp:{f:Math.exp,d:Math.exp,F:Math.exp,x0:-2.2,x1:2.6,y0:-1.2,y1:13,lo:-2,a:1},
+  cub:{f:x=>x**3-3*x,d:x=>3*x*x-3,F:x=>x**4/4-1.5*x*x,x0:-2.6,x1:2.6,y0:-4.5,y1:4.5,lo:-2,a:0}};
+const HP=[14,16,30,40];
+const hs=$('#hs'),fn=$('#fn'),ra=$('#ra'),rh=$('#rh'),rn=$('#rn');
+let cur=P.sq;
+const drawHero=()=>{
+  const v=cur,F=frame(hs,v,HP);if(F.W<40||F.H<40)return;
+  const a=+ra.value,h=+rh.value,n=+rn.value,fa=v.f(a),m=v.d(a),fb=v.f(a+h),ms=(fb-fa)/h,dx=(a-v.lo)/n;
+  let sum=0,rects='';
+  for(let i=0;i<n;i++){const xi=v.lo+i*dx,y=v.f(xi);sum+=y*dx;const xa=F.X(xi),xb=F.X(xi+dx),y0=F.Y(0),y1=F.Y(y);rects+=`<rect class="rr" x="${f1(xa)}" y="${f1(Math.min(y0,y1))}" width="${f1(Math.max(xb-xa,0.6))}" height="${f1(Math.abs(y1-y0))}"/>`}
+  const tl=x=>fa+m*(x-a),sl=x=>fa+ms*(x-a),exact=v.F(a)-v.F(v.lo);
+  hs.innerHTML=grid(F,v,'ch')+`<g clip-path="url(#ch)">${rects}<path class="cv" d="${curve(F,v,v.f)}"/>${seg(F.X(v.x0),F.Y(sl(v.x0)),F.X(v.x1),F.Y(sl(v.x1)),'sc')}${seg(F.X(v.x0),F.Y(tl(v.x0)),F.X(v.x1),F.Y(tl(v.x1)),'tg')}<circle class="dh" cx="${f1(F.X(a+h))}" cy="${f1(F.Y(fb))}" r="6"/><circle class="dt" cx="${f1(F.X(a))}" cy="${f1(F.Y(fa))}" r="8"/></g>`;
+  $('#o-a').textContent=fmt(a,2);$('#o-h').textContent=fmt(h,2);$('#o-n').textContent=n;
+  $('#r-pt').textContent=`(${fmt(a,2)}, ${fmt(fa)})`;$('#r-sec').textContent=fmt(ms);$('#r-tan').textContent=fmt(m);
+  $('#r-sum').textContent=fmt(sum);$('#r-int').textContent=fmt(exact);$('#r-lo').textContent=fmt(v.lo);
+  $('#r-gap').textContent=`The secant is off by ${fmt(Math.abs(ms-m))} and the strips by ${fmt(Math.abs(sum-exact))}. Shrink h and raise n to close both gaps. The exact area grows at rate f(a) as a moves right: that's the Fundamental Theorem (lesson 4.6).`;
+};
+const setP=()=>{cur=P[fn.value];ra.min=(cur.lo+0.05).toFixed(2);ra.max=(cur.x1-0.3).toFixed(2);ra.value=cur.a;drawHero()};
+fn.addEventListener('change',setP);
+[ra,rh,rn].forEach(e=>e.addEventListener('input',drawHero));
+let drag=false;
+const fromPtr=e=>{const r=hs.getBoundingClientRect(),F=frame(hs,cur,HP),x=cur.x0+(e.clientX-r.left-F.L)/(F.R-F.L)*(cur.x1-cur.x0);ra.value=Math.min(+ra.max,Math.max(+ra.min,x));drawHero()};
+hs.addEventListener('pointerdown',e=>{drag=true;try{hs.setPointerCapture(e.pointerId)}catch(_){}fromPtr(e)});
+hs.addEventListener('pointermove',e=>{if(drag)fromPtr(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>hs.addEventListener(t,()=>{drag=false}));
+
+/* transformations playground */
+const PAR={sq:x=>x*x,ab:Math.abs,rt:x=>x>=0?Math.sqrt(x):NaN,sn:Math.sin,ex:x=>2**x};
+const ts=$('#ts'),tp=$('#tp'),ta=$('#ta'),th=$('#th'),tk=$('#tk');
+const TV={x0:-6,x1:6,y0:-6,y1:6};
+const n1=v=>fmt(v,1);
+const inner=h=>h===0?'x':h>0?`x − ${n1(h)}`:`x + ${n1(-h)}`;
+const eq=(p,a,h,k)=>{
+  const i=inner(h),z=h===0;
+  const core={sq:z?'x<sup>2</sup>':`(${i})<sup>2</sup>`,ab:`|${i}|`,rt:z?'√x':`√(${i})`,sn:z?'sin x':`sin(${i})`,ex:`2<sup>${i}</sup>`}[p];
+  let s=a===0?'':(a===1?'':a===-1?'−':n1(a)+(p==='sn'?' ':''))+core;
+  if(a===0)s+=n1(k);else if(k!==0)s+=k>0?` + ${n1(k)}`:` − ${n1(-k)}`;
+  return 'y = '+s};
+const drawT=()=>{
+  const F=frame(ts,TV,[12,14,28,32]);if(F.W<40||F.H<40)return;
+  const p=tp.value,a=+ta.value,h=+th.value,k=+tk.value,f=PAR[p],g=x=>a*f(x-h)+k,y0=f(0);
+  ts.innerHTML=grid(F,TV,'ct')+`<g clip-path="url(#ct)"><path class="pp" d="${curve(F,TV,f,600)}"/><path class="cv" d="${curve(F,TV,g,600)}"/><circle class="dh" cx="${f1(F.X(0))}" cy="${f1(F.Y(y0))}" r="5"/><circle class="dt" cx="${f1(F.X(h))}" cy="${f1(F.Y(a*y0+k))}" r="7"/></g>`;
+  $('#o-ta').textContent=n1(a);$('#o-th').textContent=n1(h);$('#o-tk').textContent=n1(k);
+  $('#teq').innerHTML=eq(p,a,h,k);
+  $('#tkp').textContent=`(0, ${fmt(y0)}) → (${n1(h)}, ${fmt(a*y0+k)})`;
+};
+[tp,ta,th,tk].forEach(e=>e.addEventListener('input',drawT));
+
+/* unit circle and sine wave */
+const SP=[['0',0,'0','1','0'],['π/6',1/6,'1/2','√3/2','√3/3'],['π/4',1/4,'√2/2','√2/2','1'],['π/3',1/3,'√3/2','1/2','√3'],['π/2',1/2,'1','0','undefined'],['2π/3',2/3,'√3/2','−1/2','−√3'],['3π/4',3/4,'√2/2','−√2/2','−1'],['5π/6',5/6,'1/2','−√3/2','−√3/3'],['π',1,'0','−1','0'],['7π/6',7/6,'−1/2','−√3/2','√3/3'],['5π/4',5/4,'−√2/2','−√2/2','1'],['4π/3',4/3,'−√3/2','−1/2','√3'],['3π/2',3/2,'−1','0','undefined'],['5π/3',5/3,'−√3/2','1/2','−√3'],['7π/4',7/4,'−√2/2','√2/2','−1'],['11π/6',11/6,'−1/2','√3/2','−√3/3'],['2π',2,'0','1','0']];
+const us=$('#us'),rt=$('#rt'),chips=$('#chips'),play=$('#play');
+chips.innerHTML=SP.map((q,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="false">${q[0]}</button>`).join('');
+const drawUC=()=>{
+  const W=us.clientWidth,H=us.clientHeight;if(W<40||H<40)return;
+  const t=+rt.value,R=Math.max(36,Math.min(H/2-30,W*0.2)),cx=16+R+10,cy=H/2,wx0=cx+R+30,wx1=W-18;
+  const Xw=u=>wx0+u/TAU*(wx1-wx0),Yw=s=>cy-R*s,c=Math.cos(t),s=Math.sin(t),px=cx+R*c,py=cy-R*s;
+  let g=seg(cx-R-10,cy,cx+R+10,cy,'ax')+seg(cx,cy-R-10,cx,cy+R+10,'ax')+`<circle class="uc" cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(R)}"/>`;
+  g+=seg(wx0,cy,wx1,cy,'ax')+seg(wx0,cy-R,wx1,cy-R,'g')+seg(wx0,cy+R,wx1,cy+R,'g');
+  g+=`<text class="tk" x="${f1(wx0-6)}" y="${f1(cy-R+4)}" text-anchor="end">1</text><text class="tk" x="${f1(wx0-6)}" y="${f1(cy+R+4)}" text-anchor="end">−1</text>`;
+  [[TAU/4,'π/2'],[Math.PI,'π'],[3*Math.PI/2,'3π/2'],[TAU,'2π']].forEach((q,i)=>{const X=Xw(q[0]);g+=seg(X,cy-4,X,cy+4,'ax');if(W>=520||i%2===1)g+=`<text class="tk" x="${f1(X)}" y="${f1(cy+R+22)}" text-anchor="middle">${q[1]}</text>`});
+  let d='',d2='';
+  for(let i=0;i<=240;i++){const u=i/240*TAU;d+=(i?'L':'M')+f1(Xw(u))+','+f1(Yw(Math.sin(u)))}
+  for(let i=0;i<=160;i++){const u=i/160*t;d2+=(i?'L':'M')+f1(Xw(u))+','+f1(Yw(Math.sin(u)))}
+  g+=`<path class="sf" d="${d}"/><path class="sv" d="${d2}"/>`;
+  const r0=Math.min(26,R*0.3);
+  if(t>0.02&&t<TAU-0.02)g+=`<path class="arc" d="M${f1(cx+r0)},${f1(cy)} A${f1(r0)},${f1(r0)} 0 ${t>Math.PI?1:0} 0 ${f1(cx+r0*c)},${f1(cy-r0*s)}"/>`;
+  g+=seg(px,py,Xw(t),py,'pj')+seg(cx,cy,px,py,'rad')+seg(cx,cy,px,cy,'cs')+seg(px,cy,px,py,'sn');
+  g+=`<circle class="dt" cx="${f1(Xw(t))}" cy="${f1(py)}" r="6"/><circle class="dt" cx="${f1(px)}" cy="${f1(py)}" r="7"/>`;
+  us.innerHTML=g;
+  const si=SP.findIndex(q=>Math.abs(q[1]*Math.PI-t)<0.004),sp=si>=0?SP[si]:null;
+  const ex=(e,v)=>sp&&/[√/]/.test(e)?`${e} ≈ ${v}`:v;
+  $('#o-t').textContent=sp?sp[0]:fmt(t);
+  $('#u-t').textContent=`${fmt(t)} rad = ${fmt(t*180/Math.PI,1)}°`;
+  $('#u-c').textContent=sp?ex(sp[3],fmt(c)):fmt(c);
+  $('#u-s').textContent=sp?ex(sp[2],fmt(s)):fmt(s);
+  $('#u-n').textContent=sp?(sp[4]==='undefined'?'undefined':ex(sp[4],fmt(s/c))):(Math.abs(c)<1e-6?'undefined':fmt(s/c));
+  chips.querySelectorAll('.chip').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===si)));
+};
+let raf=0,last=0;
+const stop=()=>{cancelAnimationFrame(raf);raf=0;last=0;play.textContent='Play'};
+const step=now=>{const dt=last?Math.min(now-last,50):16;last=now;const t=+rt.value+dt*TAU/6000;if(t>=6.283){rt.value=6.283;stop();drawUC();return}rt.value=t;drawUC();raf=requestAnimationFrame(step)};
+play.addEventListener('click',()=>{if(raf){stop();return}if(+rt.value>=6.28)rt.value=0;play.textContent='Pause';raf=requestAnimationFrame(step)});
+rt.addEventListener('input',()=>{if(raf)stop();drawUC()});
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(raf)stop();rt.value=(SP[+b.dataset.i][1]*Math.PI).toFixed(4);drawUC()});
+
+/* progress */
+const KEY='calc-scratch-done';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
+const boxes=[...document.querySelectorAll('.done input')];
+const prog=()=>{const n=boxes.filter(b=>b.checked).length;$('#pt').textContent=`${n} of ${boxes.length} done`;$('#pb').style.width=(100*n/boxes.length)+'%'};
+boxes.forEach(b=>{b.checked=!!done[b.dataset.id];b.addEventListener('change',()=>{done[b.dataset.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}prog()})});
+prog();
+
+const roH=new ResizeObserver(()=>drawHero());roH.observe(hs);
+const roT=new ResizeObserver(()=>drawT());roT.observe(ts);
+const roU=new ResizeObserver(()=>drawUC());roU.observe(us);
+}
+</script>
+</body>
+</html>
