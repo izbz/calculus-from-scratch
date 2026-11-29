@@ -154,6 +154,14 @@ td.m{white-space:nowrap}
 .res span{display:block;font-size:15px;color:var(--mut)}
 .foot{font-size:14px;color:var(--mut);padding-block:20px;border-top:1px solid var(--ln)}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ty{fill:none;stroke:var(--red);stroke-width:3;stroke-linejoin:round}
+.db{fill:var(--blue);stroke:var(--bg);stroke-width:2}
+.hm{fill:var(--blue)}
+.ga{stroke:var(--ink);stroke-width:1.5;opacity:.5}
+.gah{fill:var(--ink);opacity:.5}
+.gr{stroke:var(--red);stroke-width:3.5}
+.grh{fill:var(--red)}
+.gfig{touch-action:pan-y;cursor:crosshair}
 @media(max-width:820px){.hero .wrap,.top .wrap,.bp .wrap,.ph .wrap,.cols,.widget{grid-template-columns:minmax(0,1fr)}.hero .fig{min-height:330px}.three{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.route{grid-template-columns:minmax(0,1fr)}.route li{border-top:0;border-left:4px solid var(--blue);padding:0 0 18px 24px;margin-left:9px}.route li::before{top:0;left:-13px}.route li.c{border-left-color:var(--red)}}
 @media(max-width:600px){table{font-size:14px}th,td{padding:6px 5px}.widget .fig{min-height:280px}}
@@ -164,12 +172,12 @@ td.m{white-space:nowrap}
 
 <header class="band top"><div class="wrap">
 <h1>Calculus from scratch</h1>
-<p>The algebra, functions and trig that calculus runs on, then limits, derivatives and integrals. 21 short lessons, each with numbered steps, a worked example and a quick check.</p>
+<p>The algebra, functions and trig that calculus runs on, then all of Calculus I, II and III: limits, derivatives, integrals, series and multivariable calculus. 50 short lessons, each with numbered steps, a worked example and a quick check.</p>
 </div></header>
 
 <nav class="nav" aria-label="Sections">
-<a href="#big">Big picture</a><a href="#algebra">1 Algebra</a><a href="#functions">2 Functions</a><a href="#trig">3 Trig</a><a href="#calculus">4 Calculus</a><a href="#next">What's next</a>
-<span class="prog"><span id="pt">0 of 21 done</span><span class="pbar"><i id="pb"></i></span></span>
+<a href="#big">Big picture</a><a href="#algebra">1 Algebra</a><a href="#functions">2 Functions</a><a href="#trig">3 Trig</a><a href="#calculus">4 Calculus</a><a href="#calc1">5 More Calc I</a><a href="#calc2">6 Calc II</a><a href="#calc3">7 Calc III</a><a href="#next">What's next</a>
+<span class="prog"><span id="pt">0 of 50 done</span><span class="pbar"><i id="pb"></i></span></span>
 </nav>
 
 <section class="band hero" aria-label="Interactive graph"><div class="wrap">
@@ -855,23 +863,828 @@ td.m{white-space:nowrap}
 
 </div></section>
 
+<!-- PART 5 -->
+<section class="band ph" id="calc1"><div class="wrap">
+<h2>Calculus I, continued: the tools that finish the course</h2>
+<p>Part 4 built the derivative and the integral. These lessons finish a standard Calculus I course: slopes of curves you can't solve for y, rates that drive each other, stubborn limits, quick approximations, and a graph's whole shape read from its derivatives.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l51">
+<header><h3><small>5.1</small>Implicit differentiation: treat y as a function of x</h3><label class="done"><input type="checkbox" data-id="l51"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> many curves, like circles, can't be written as a single y = f(x). Implicit differentiation finds their slopes anyway, and it's the engine behind related rates.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Differentiate both sides of the equation with respect to x.</li>
+<li>Each time you differentiate a term containing y, multiply by <span class="m">dy/dx</span>. That's the chain rule, because y depends on x.</li>
+<li>Move every <span class="m">dy/dx</span> term to one side and everything else to the other.</li>
+<li>Factor out <span class="m">dy/dx</span> and divide.</li>
+</ol>
+<p style="margin-top:12px">Watch for products: <span class="m">xy</span> differentiates to <span class="m">y + x · dy/dx</span> by the product rule.</p></div>
+<div class="ex"><h4>Worked example: the circle x² + y² = 25</h4>
+<div class="ln"><span class="m">2x + 2y · <span class="fr"><span>dy</span><span>dx</span></span> = 0</span><span class="note">d/dx of both sides</span></div>
+<div class="ln"><span class="m"><span class="fr"><span>dy</span><span>dx</span></span> = −<span class="fr"><span>x</span><span>y</span></span></span><span class="note">solve</span></div>
+<div class="ln"><span class="m">at (3, 4): slope = −3/4</span><span class="note">plug in the point</span></div>
+<div class="ln"><span class="m">y − 4 = −¾(x − 3)</span><span class="note">tangent line</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find dy/dx for x³ + y³ = 6xy</summary><div class="a"><span class="m">3x<sup>2</sup> + 3y<sup>2</sup>y′ = 6y + 6xy′</span>, so <span class="m">y′(3y<sup>2</sup> − 6x) = 6y − 3x<sup>2</sup></span> and <span class="m">y′ = (2y − x<sup>2</sup>)/(y<sup>2</sup> − 2x)</span>.</div></details>
+</article>
+
+<article class="les" id="l52">
+<header><h3><small>5.2</small>Inverse trig derivatives and logarithmic differentiation</h3><label class="done"><input type="checkbox" data-id="l52"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> inverse trig functions turn up as answers to integrals in Calculus II, and taking logs first tames big products and variable exponents like xˣ.</p>
+<div class="cols">
+<div><h4>Derivatives to memorize</h4>
+<div class="scroll"><table>
+<thead><tr><th>f(x)</th><th>f′(x)</th></tr></thead>
+<tbody>
+<tr><td class="m">arcsin x</td><td class="m">1/√(1 − x<sup>2</sup>)</td></tr>
+<tr><td class="m">arccos x</td><td class="m">−1/√(1 − x<sup>2</sup>)</td></tr>
+<tr><td class="m">arctan x</td><td class="m">1/(1 + x<sup>2</sup>)</td></tr>
+<tr><td class="m">log<sub>a</sub> x</td><td class="m">1/(x ln a)</td></tr>
+</tbody></table></div>
+<h4>Steps for logarithmic differentiation</h4><ol class="steps">
+<li>Take ln of both sides of y = f(x).</li>
+<li>Use the log rules from lesson 2.4 to turn products into sums and exponents into multipliers.</li>
+<li>Differentiate both sides. The left side becomes <span class="m">y′/y</span>.</li>
+<li>Multiply by y and substitute the original function back in.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: y = xˣ</h4>
+<div class="ln"><span class="m">ln y = x ln x</span><span class="note">take ln, bring x down</span></div>
+<div class="ln"><span class="m">y′/y = ln x + x · (1/x) = ln x + 1</span><span class="note">product rule</span></div>
+<div class="ln"><span class="m">y′ = x<sup>x</sup>(ln x + 1)</span><span class="note">multiply by y</span></div>
+<p>An inverse trig one, with the chain rule:</p>
+<div class="ln"><span class="m">(arctan 2x)′ = <span class="fr"><span>1</span><span>1 + (2x)<sup>2</sup></span></span> · 2</span><span class="note">outer′ at inner, times inner′</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>2</span><span>1 + 4x<sup>2</sup></span></span></span><span class="note">simplify</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: differentiate arcsin(x²)</summary><div class="a"><span class="m">2x / √(1 − x<sup>4</sup>)</span></div></details>
+</article>
+
+<article class="les" id="l53">
+<header><h3><small>5.3</small>Related rates: link the quantities, then differentiate with respect to time</h3><label class="done"><input type="checkbox" data-id="l53"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> when one quantity changes, connected ones change too. Related rates turns "how fast is that changing?" into one derivative.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Draw a picture and give every changing quantity a variable.</li>
+<li>Write the rate you know and the rate you want as derivatives, such as <span class="m">dx/dt</span>.</li>
+<li>Find an equation linking the variables: Pythagoras, an area or volume formula, similar triangles.</li>
+<li>Differentiate both sides with respect to t (lesson 5.1).</li>
+<li>Only now substitute the values at the instant you're asked about, and solve.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: a 10 ft ladder sliding down a wall</h4>
+<p style="margin-top:0">The bottom slides out at 2 ft/s. How fast is the top dropping when the bottom is 6 ft from the wall?</p>
+<div class="ln"><span class="m">x<sup>2</sup> + y<sup>2</sup> = 100</span><span class="note">Pythagoras links them</span></div>
+<div class="ln"><span class="m">2x <span class="fr"><span>dx</span><span>dt</span></span> + 2y <span class="fr"><span>dy</span><span>dt</span></span> = 0</span><span class="note">d/dt of both sides</span></div>
+<div class="ln"><span class="m">x = 6, y = 8, dx/dt = 2</span><span class="note">values at that instant</span></div>
+<div class="ln"><span class="m">24 + 16 dy/dt = 0</span><span class="note">substitute</span></div>
+<div class="ln"><span class="m">dy/dt = −1.5 ft/s</span><span class="note">the top drops 1.5 ft/s</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: a circle's radius grows at 3 cm/s. How fast is its area growing when r = 10 cm?</summary><div class="a"><span class="m">A = πr<sup>2</sup> → dA/dt = 2πr · dr/dt = 2π(10)(3) = 60π ≈ 188.5 cm<sup>2</sup>/s</span></div></details>
+</article>
+
+<article class="les" id="l54">
+<header><h3><small>5.4</small>Linear approximation: near a point, the tangent line stands in for the curve</h3><label class="done"><input type="checkbox" data-id="l54"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> engineers estimate with tangent lines constantly, and the idea grows into Taylor series in lesson 6.10.</p>
+<div class="cols">
+<div>
+<span class="key m">f(x) ≈ L(x) = f(a) + f′(a)(x − a)</span>
+<p style="margin-top:12px">Near a, a curve and its tangent line are almost the same, so the tangent's easy values stand in for the curve's hard ones. In differential form, <span class="m">dy = f′(x) dx</span> estimates how much y changes when x changes by dx.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Pick a nearby point a where f(a) and f′(a) are easy to compute.</li>
+<li>Compute f(a) and f′(a).</li>
+<li>Write the tangent line L(x).</li>
+<li>Evaluate L at your x.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: estimate √4.1</h4>
+<div class="ln"><span class="m">f(x) = √x, a = 4</span><span class="note">nearby perfect square</span></div>
+<div class="ln"><span class="m">f(4) = 2, f′(4) = <span class="fr"><span>1</span><span>2√4</span></span> = 1/4</span><span class="note">value and slope</span></div>
+<div class="ln"><span class="m">L(4.1) = 2 + ¼(0.1) = 2.025</span><span class="note">tangent line</span></div>
+<div class="ln"><span class="m">true value 2.02485…</span><span class="note">off by 0.00015</span></div>
+<p>Newton's method repeats the same idea to find a root: <span class="m">x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f′(x<sub>n</sub>)</span>. For <span class="m">x<sup>2</sup> − 2 = 0</span> starting at <span class="m">x<sub>0</sub> = 1</span>:</p>
+<div class="ln"><span class="m">x<sub>1</sub> = 1 − (−1)/2 = 1.5</span><span class="note">one step</span></div>
+<div class="ln"><span class="m">x<sub>2</sub> = 1.5 − 0.25/3 ≈ 1.41667</span><span class="note">√2 = 1.41421…</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: estimate sin(0.05) with a = 0</summary><div class="a"><span class="m">sin 0 + cos 0 · 0.05 = 0.05</span>. The true value is 0.049979. This is the small-angle rule sin θ ≈ θ.</div></details>
+</article>
+
+<article class="les" id="l55">
+<header><h3><small>5.5</small>L'Hôpital's rule: for 0/0 or ∞/∞, compare the rates</h3><label class="done"><input type="checkbox" data-id="l55"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> some limits resist factoring. When the top and bottom both head to 0, or both to ∞, their derivatives settle it.</p>
+<div class="cols">
+<div>
+<span class="key m"><span class="lim">lim<small>x→a</small></span> <span class="fr"><span>f(x)</span><span>g(x)</span></span> = <span class="lim">lim<small>x→a</small></span> <span class="fr"><span>f′(x)</span><span>g′(x)</span></span>&ensp;for 0/0 or ∞/∞</span>
+<h4>Steps</h4><ol class="steps">
+<li>Substitute first and confirm the form is 0/0 or ∞/∞. Any other form and the rule doesn't apply.</li>
+<li>Differentiate the top and bottom separately. This is not the quotient rule.</li>
+<li>Take the limit again. Repeat if it's still 0/0 or ∞/∞.</li>
+<li>For 0 · ∞ or ∞ − ∞, rewrite as one fraction first. For 1<sup>∞</sup>, 0<sup>0</sup> or ∞<sup>0</sup>, take ln first.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m"><span class="lim">lim<small>x→0</small></span> <span class="fr"><span>sin x</span><span>x</span></span> = <span class="lim">lim<small>x→0</small></span> <span class="fr"><span>cos x</span><span>1</span></span> = 1</span><span class="note">0/0, matches lesson 4.1</span></div>
+<div class="ln"><span class="m"><span class="lim">lim<small>x→∞</small></span> <span class="fr"><span>x</span><span>e<sup>x</sup></span></span> = <span class="lim">lim<small>x→∞</small></span> <span class="fr"><span>1</span><span>e<sup>x</sup></span></span> = 0</span><span class="note">exponentials outgrow powers</span></div>
+<div class="ln"><span class="m"><span class="lim">lim<small>x→0⁺</small></span> x ln x = <span class="lim">lim<small>x→0⁺</small></span> <span class="fr"><span>ln x</span><span>1/x</span></span></span><span class="note">0 · ∞ rewritten as ∞/∞</span></div>
+<div class="ln"><span class="m">= <span class="lim">lim<small>x→0⁺</small></span> <span class="fr"><span>1/x</span><span>−1/x<sup>2</sup></span></span> = <span class="lim">lim<small>x→0⁺</small></span> (−x) = 0</span><span class="note">differentiate, simplify</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find the limit as x → 0 of (eˣ − 1 − x)/x²</summary><div class="a">0/0, so differentiate: <span class="m">(e<sup>x</sup> − 1)/(2x)</span>, still 0/0. Again: <span class="m">e<sup>x</sup>/2 → 1/2</span>.</div></details>
+</article>
+
+<article class="les" id="l56">
+<header><h3><small>5.6</small>Curve sketching: f′ gives rise and fall, f″ gives the bend</h3><label class="done"><input type="checkbox" data-id="l56"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> together, f′ and f″ give a graph's whole shape: peaks, valleys and where the bend flips, all without plotting points.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>Find the domain, intercepts and any asymptotes.</li>
+<li>Find critical points where <span class="m">f′(x) = 0</span> or f′ is undefined. Check the sign of f′ between them: positive rises, negative falls.</li>
+<li>Classify each one. f′ going + to − is a local max, − to + a local min. Or use f″: negative at the point means max, positive means min.</li>
+<li>Solve <span class="m">f″(x) = 0</span>. Where f″ changes sign is an inflection point.</li>
+<li>Plot the key points and join them with the right rise and bend.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: f(x) = x³ − 3x</h4>
+<div class="ln"><span class="m">f′ = 3x<sup>2</sup> − 3 = 3(x − 1)(x + 1)</span><span class="note">critical at x = ±1</span></div>
+<div class="ln"><span class="m">f″ = 6x</span><span class="note">second derivative</span></div>
+<div class="ln"><span class="m">f″(−1) = −6 → max at (−1, 2)</span><span class="note">cap shape</span></div>
+<div class="ln"><span class="m">f″(1) = 6 → min at (1, −2)</span><span class="note">cup shape</span></div>
+<div class="ln"><span class="m">f″ = 0 at x = 0 → inflection (0, 0)</span><span class="note">bend flips</span></div>
+<p>Pick x³ − 3x on the top graph and drag a to −1 and 1: the tangent goes flat and its slope reads 0.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find the extremes and inflection points of f(x) = x⁴ − 4x³</summary><div class="a"><span class="m">f′ = 4x<sup>2</sup>(x − 3)</span>: falling before 3, rising after, so a min at (3, −27). x = 0 is flat but not an extreme, because f′ doesn't change sign there. <span class="m">f″ = 12x(x − 2)</span> changes sign at x = 0 and x = 2, so both are inflection points.</div></details>
+</article>
+
+<article class="les" id="l57">
+<header><h3><small>5.7</small>Mean Value Theorem: somewhere, the instant rate equals the average rate</h3><label class="done"><input type="checkbox" data-id="l57"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> it's the theorem that makes derivative facts trustworthy. It proves, for example, that a function with f′ = 0 everywhere must be constant.</p>
+<div class="cols">
+<div>
+<span class="key m">f′(c) = <span class="fr"><span>f(b) − f(a)</span><span>b − a</span></span>&ensp;for some c in (a, b)</span>
+<p style="margin-top:12px">This holds when f is continuous on [a, b] and differentiable inside. In plain terms: average 65 mph over a trip, and at some moment the speedometer read exactly 65. Rolle's theorem is the special case <span class="m">f(a) = f(b)</span>, where some <span class="m">f′(c) = 0</span>.</p>
+<h4>Steps to find c</h4><ol class="steps">
+<li>Check the conditions: continuous on [a, b], differentiable on (a, b).</li>
+<li>Compute the average rate <span class="m">(f(b) − f(a))/(b − a)</span>.</li>
+<li>Set <span class="m">f′(c)</span> equal to it and solve.</li>
+<li>Keep only the values of c strictly between a and b.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: f(x) = x² on [1, 3]</h4>
+<div class="ln"><span class="m">average rate = (9 − 1)/(3 − 1) = 4</span><span class="note">secant slope</span></div>
+<div class="ln"><span class="m">f′(c) = 2c = 4</span><span class="note">match the tangent slope</span></div>
+<div class="ln"><span class="m">c = 2</span><span class="note">inside (1, 3) ✓</span></div>
+<p>Try it on the top graph with x²: set a = 1 and h = 1.5, and the secant slope over [1, 2.5] reads 3.5. Now move a to 1.75, the midpoint here, and the tangent slope reads 3.5 too.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find c for f(x) = x³ on [0, 3]</summary><div class="a">Average rate <span class="m">27/3 = 9</span>, so <span class="m">3c<sup>2</sup> = 9</span> and <span class="m">c = √3 ≈ 1.73</span>.</div></details>
+</article>
+
+</div></section>
+<!-- PART 6 -->
+<section class="band ph" id="calc2"><div class="wrap">
+<h2>Calculus II: integration techniques, applications and infinite series</h2>
+<p>Calculus II has three threads: more ways to integrate, more things integrals measure (areas, volumes, lengths), and infinite series, which build functions out of polynomials. It ends with parametric and polar curves and a first look at differential equations.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l61">
+<header><h3><small>6.1</small>Area between curves is top minus bottom, integrated</h3><label class="done"><input type="checkbox" data-id="l61"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> many real totals are the gap between two curves: power in minus power out, supply minus demand, signal minus noise.</p>
+<div class="cols">
+<div>
+<span class="key m">Area = ∫<span class="lm"><span>b</span><span>a</span></span> (top − bottom) dx</span>
+<p style="margin-top:12px">A related idea: the <b>average value</b> of f on [a, b] is <span class="m"><span class="fr"><span>1</span><span>b − a</span></span> ∫<span class="lm"><span>b</span><span>a</span></span> f(x) dx</span>, the height of a rectangle with the same area.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Sketch both curves and find where they cross by setting them equal.</li>
+<li>Decide which curve is on top between crossings.</li>
+<li>Integrate top minus bottom over each interval.</li>
+<li>If they swap places inside the interval, split the integral at the crossing.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: between y = x and y = x²</h4>
+<div class="ln"><span class="m">x = x<sup>2</sup> → x = 0, 1</span><span class="note">crossings</span></div>
+<div class="ln"><span class="m">x ≥ x<sup>2</sup> on [0, 1]</span><span class="note">x is on top</span></div>
+<div class="ln"><span class="m">∫<span class="lm"><span>1</span><span>0</span></span> (x − x<sup>2</sup>) dx = [x<sup>2</sup>/2 − x<sup>3</sup>/3]<span class="lm"><span>1</span><span>0</span></span></span><span class="note">integrate</span></div>
+<div class="ln"><span class="m">= 1/2 − 1/3 = 1/6</span><span class="note">area</span></div>
+<p>Average value of sin x over [0, π], using lesson 4.6:</p>
+<div class="ln"><span class="m"><span class="fr"><span>1</span><span>π</span></span> · 2 = 2/π ≈ 0.637</span><span class="note">why a full-wave rectified sine averages 0.637 × peak</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: area between y = 4 − x² and the x-axis</summary><div class="a">Crossings at ±2: <span class="m">∫<span class="lm"><span>2</span><span>−2</span></span> (4 − x<sup>2</sup>) dx = [4x − x<sup>3</sup>/3]<span class="lm"><span>2</span><span>−2</span></span> = 16/3 + 16/3 = 32/3</span>.</div></details>
+</article>
+
+<article class="les" id="l62">
+<header><h3><small>6.2</small>Volumes of revolution: stack disks, washers or shells</h3><label class="done"><input type="checkbox" data-id="l62"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> spin a curve around an axis and you get a solid, like a tank, a nozzle or a lens. Integrals give its volume by stacking thin slices.</p>
+<div class="scroll"><table>
+<thead><tr><th>Method</th><th>How you slice</th><th>Volume</th></tr></thead>
+<tbody>
+<tr><td>Disk</td><td>perpendicular to the axis, solid slices</td><td class="m">∫ π R(x)<sup>2</sup> dx</td></tr>
+<tr><td>Washer</td><td>perpendicular to the axis, slices with a hole</td><td class="m">∫ π (R<sup>2</sup> − r<sup>2</sup>) dx</td></tr>
+<tr><td>Shell</td><td>parallel to the axis, thin cylinders</td><td class="m">∫ 2π (radius)(height) dx</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div><h4>Steps</h4><ol class="steps">
+<li>Sketch the region and the axis it spins around.</li>
+<li>Choose the slice: perpendicular to the axis for disks and washers, parallel for shells.</li>
+<li>Write each radius (or the shell's height) in terms of the variable you integrate.</li>
+<li>Integrate across the region.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">y = √x, 0 ≤ x ≤ 4, about the x-axis</span><span class="note">disks, R = √x</span></div>
+<div class="ln"><span class="m">V = ∫<span class="lm"><span>4</span><span>0</span></span> π x dx = π[x<sup>2</sup>/2]<span class="lm"><span>4</span><span>0</span></span> = 8π</span><span class="note">(√x)² = x</span></div>
+<div class="ln"><span class="m">y = x<sup>2</sup>, 0 ≤ x ≤ 1, about the y-axis</span><span class="note">shells: radius x, height x²</span></div>
+<div class="ln"><span class="m">V = ∫<span class="lm"><span>1</span><span>0</span></span> 2π x · x<sup>2</sup> dx = 2π · 1/4 = π/2</span><span class="note">integrate</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: derive the volume of a sphere by spinning y = √(r² − x²) about the x-axis</summary><div class="a"><span class="m">∫<span class="lm"><span>r</span><span>−r</span></span> π(r<sup>2</sup> − x<sup>2</sup>) dx = π[r<sup>2</sup>x − x<sup>3</sup>/3]<span class="lm"><span>r</span><span>−r</span></span> = π(2r<sup>3</sup> − 2r<sup>3</sup>/3) = 4πr<sup>3</sup>/3</span></div></details>
+</article>
+
+<article class="les" id="l63">
+<header><h3><small>6.3</small>Integration by parts: the product rule run backwards</h3><label class="done"><input type="checkbox" data-id="l63"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> it integrates products like x eˣ and x sin x, and lone functions like ln x, which substitution can't touch.</p>
+<div class="cols">
+<div>
+<span class="key m">∫ u dv = uv − ∫ v du</span>
+<h4>Steps</h4><ol class="steps">
+<li>Choose u as the part that gets simpler when differentiated. Priority order LIATE: Logs, Inverse trig, Algebraic, Trig, Exponential.</li>
+<li>Everything else is dv. Compute du and v.</li>
+<li>Apply <span class="m">uv − ∫ v du</span>.</li>
+<li>If the new integral is still a product, repeat. Check by differentiating.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">∫ x e<sup>x</sup> dx</span><span class="note">u = x, dv = eˣ dx</span></div>
+<div class="ln"><span class="m">= x e<sup>x</sup> − ∫ e<sup>x</sup> dx</span><span class="note">du = dx, v = eˣ</span></div>
+<div class="ln"><span class="m">= e<sup>x</sup>(x − 1) + C</span><span class="note">check: eˣ(x − 1) + eˣ = x eˣ ✓</span></div>
+<div class="ln"><span class="m">∫ ln x dx</span><span class="note">u = ln x, dv = dx</span></div>
+<div class="ln"><span class="m">= x ln x − ∫ x · (1/x) dx = x ln x − x + C</span><span class="note">du = dx/x, v = x</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∫ x cos x dx</summary><div class="a">u = x, dv = cos x dx, so v = sin x: <span class="m">x sin x − ∫ sin x dx = x sin x + cos x + C</span>.</div></details>
+</article>
+
+<article class="les" id="l64">
+<header><h3><small>6.4</small>Trig integrals: use identities to tame powers of sine and cosine</h3><label class="done"><input type="checkbox" data-id="l64"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> powers of sine and cosine come up whenever you work with waves, for example the average power of an AC signal.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>An odd power of sin or cos: save one factor, convert the rest with <span class="m">sin<sup>2</sup> + cos<sup>2</sup> = 1</span>, then substitute u = the other function.</li>
+<li>Both powers even: use the power-reducing identities from lesson 3.5, <span class="m">sin<sup>2</sup>x = (1 − cos 2x)/2</span> and <span class="m">cos<sup>2</sup>x = (1 + cos 2x)/2</span>.</li>
+<li>Powers of tan and sec: save a <span class="m">sec<sup>2</sup>x</span> for du and substitute u = tan x.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">∫ sin<sup>3</sup>x dx = ∫ (1 − cos<sup>2</sup>x) sin x dx</span><span class="note">odd power: save one sin</span></div>
+<div class="ln"><span class="m">= −∫ (1 − u<sup>2</sup>) du</span><span class="note">u = cos x, du = −sin x dx</span></div>
+<div class="ln"><span class="m">= −cos x + cos<sup>3</sup>x/3 + C</span><span class="note">put x back</span></div>
+<div class="ln"><span class="m">∫<span class="lm"><span>2π</span><span>0</span></span> sin<sup>2</sup>x dx = ∫<span class="lm"><span>2π</span><span>0</span></span> <span class="fr"><span>1 − cos 2x</span><span>2</span></span> dx</span><span class="note">even power: reduce</span></div>
+<div class="ln"><span class="m">= [x/2 − sin 2x/4]<span class="lm"><span>2π</span><span>0</span></span> = π</span><span class="note">so sin² averages 1/2</span></div>
+<p>That average of 1/2 is why RMS = peak/√2: a 170 V peak mains wave is 120 V RMS (lesson 3.4).</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∫ cos²x dx</summary><div class="a"><span class="m">∫ (1 + cos 2x)/2 dx = x/2 + sin 2x/4 + C</span></div></details>
+</article>
+
+<article class="les" id="l65">
+<header><h3><small>6.5</small>Trig substitution: swap a square root for a triangle</h3><label class="done"><input type="checkbox" data-id="l65"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> integrals with √(a² − x²), √(a² + x²) or √(x² − a²) turn into trig integrals after the right substitution. Circles and arc lengths produce these constantly.</p>
+<div class="cols">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Root</th><th>Substitute</th><th>Identity used</th></tr></thead>
+<tbody>
+<tr><td class="m">√(a<sup>2</sup> − x<sup>2</sup>)</td><td class="m">x = a sin θ</td><td class="m">1 − sin<sup>2</sup>θ = cos<sup>2</sup>θ</td></tr>
+<tr><td class="m">√(a<sup>2</sup> + x<sup>2</sup>)</td><td class="m">x = a tan θ</td><td class="m">1 + tan<sup>2</sup>θ = sec<sup>2</sup>θ</td></tr>
+<tr><td class="m">√(x<sup>2</sup> − a<sup>2</sup>)</td><td class="m">x = a sec θ</td><td class="m">sec<sup>2</sup>θ − 1 = tan<sup>2</sup>θ</td></tr>
+</tbody></table></div>
+<h4>Steps</h4><ol class="steps">
+<li>Match the root to a row and substitute. Replace dx too.</li>
+<li>Simplify the root with the identity.</li>
+<li>Integrate in θ (lesson 6.4).</li>
+<li>Draw a right triangle from the substitution to convert back to x.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: ∫ √(9 − x²) dx</h4>
+<div class="ln"><span class="m">x = 3 sin θ, dx = 3 cos θ dθ</span><span class="note">a = 3, first row</span></div>
+<div class="ln"><span class="m">√(9 − 9 sin<sup>2</sup>θ) = 3 cos θ</span><span class="note">identity</span></div>
+<div class="ln"><span class="m">∫ 9 cos<sup>2</sup>θ dθ = <span class="fr"><span>9</span><span>2</span></span>(θ + sin θ cos θ) + C</span><span class="note">power reducing</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>9</span><span>2</span></span> arcsin<span class="fr"><span>x</span><span>3</span></span> + <span class="fr"><span>x</span><span>2</span></span>√(9 − x<sup>2</sup>) + C</span><span class="note">sin θ = x/3, cos θ = √(9 − x²)/3</span></div>
+<p>Check it with limits 0 to 3: the result is <span class="m">(9/2)(π/2) = 9π/4</span>, exactly a quarter of a circle of radius 3.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∫ dx/(1 + x²) using x = tan θ</summary><div class="a"><span class="m">dx = sec<sup>2</sup>θ dθ</span> and <span class="m">1 + tan<sup>2</sup>θ = sec<sup>2</sup>θ</span>, so the integral is <span class="m">∫ dθ = θ + C = arctan x + C</span>, matching lesson 5.2.</div></details>
+</article>
+
+<article class="les" id="l66">
+<header><h3><small>6.6</small>Partial fractions: split a fraction into simple pieces</h3><label class="done"><input type="checkbox" data-id="l66"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> a polynomial over a polynomial integrates easily once it's split into pieces like A/(x − r). The same split inverts Laplace transforms in circuit analysis.</p>
+<div class="cols">
+<div><h4>Steps</h4><ol class="steps">
+<li>If the top's degree is at least the bottom's, do polynomial long division first.</li>
+<li>Factor the denominator completely.</li>
+<li>Write one term per factor: <span class="m">A/(x − r)</span> for each linear factor, an extra <span class="m">B/(x − r)<sup>2</sup></span> for a repeated one, <span class="m">(Bx + C)/(x<sup>2</sup> + …)</span> for a quadratic that won't factor.</li>
+<li>Multiply through by the denominator. Plug in each root to find the constants fast.</li>
+<li>Integrate each piece: <span class="m">∫ A/(x − r) dx = A ln|x − r|</span>.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: ∫ dx/(x² − 1)</h4>
+<div class="ln"><span class="m"><span class="fr"><span>1</span><span>(x − 1)(x + 1)</span></span> = <span class="fr"><span>A</span><span>x − 1</span></span> + <span class="fr"><span>B</span><span>x + 1</span></span></span><span class="note">one term per factor</span></div>
+<div class="ln"><span class="m">1 = A(x + 1) + B(x − 1)</span><span class="note">clear denominators</span></div>
+<div class="ln"><span class="m">x = 1: A = 1/2;&ensp;x = −1: B = −1/2</span><span class="note">plug in the roots</span></div>
+<div class="ln"><span class="m">½ ln|x − 1| − ½ ln|x + 1| + C</span><span class="note">integrate each</span></div>
+<div class="ln"><span class="m">= ½ ln|(x − 1)/(x + 1)| + C</span><span class="note">combine with log rules</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: split (5x − 1)/((x − 1)(x + 1)) and integrate</summary><div class="a"><span class="m">5x − 1 = A(x + 1) + B(x − 1)</span>. x = 1 gives A = 2; x = −1 gives B = 3. So the integral is <span class="m">2 ln|x − 1| + 3 ln|x + 1| + C</span>.</div></details>
+</article>
+
+<article class="les" id="l67">
+<header><h3><small>6.7</small>Improper integrals: infinite limits or infinite heights, settled by a limit</h3><label class="done"><input type="checkbox" data-id="l67"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> probability, physics and the series tests in lesson 6.9 all need areas that run to infinity. A limit decides whether that area is finite.</p>
+<div class="cols">
+<div>
+<span class="key m">∫<span class="lm"><span>∞</span><span>a</span></span> f(x) dx = <span class="lim">lim<small>t→∞</small></span> ∫<span class="lm"><span>t</span><span>a</span></span> f(x) dx</span>
+<p style="margin-top:12px">If the limit is a finite number, the integral <b>converges</b>; otherwise it <b>diverges</b>. A useful rule: <span class="m">∫<span class="lm"><span>∞</span><span>1</span></span> 1/x<sup>p</sup> dx</span> converges exactly when p > 1.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Replace the infinite bound, or the point where f blows up, with t.</li>
+<li>Integrate normally.</li>
+<li>Take the limit as t goes to ∞, or to the bad point.</li>
+<li>A finite answer converges; anything else diverges.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">∫<span class="lm"><span>∞</span><span>1</span></span> <span class="fr"><span>1</span><span>x<sup>2</sup></span></span> dx = <span class="lim">lim<small>t→∞</small></span> [−1/x]<span class="lm"><span>t</span><span>1</span></span> = <span class="lim">lim<small>t→∞</small></span> (1 − 1/t) = 1</span><span class="note">converges</span></div>
+<div class="ln"><span class="m">∫<span class="lm"><span>∞</span><span>1</span></span> <span class="fr"><span>1</span><span>x</span></span> dx = <span class="lim">lim<small>t→∞</small></span> ln t = ∞</span><span class="note">diverges</span></div>
+<div class="ln"><span class="m">∫<span class="lm"><span>1</span><span>0</span></span> <span class="fr"><span>1</span><span>√x</span></span> dx = <span class="lim">lim<small>t→0⁺</small></span> [2√x]<span class="lm"><span>1</span><span>t</span></span> = 2</span><span class="note">infinite height, finite area</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∫ e^(−x) dx from 0 to ∞</summary><div class="a"><span class="m"><span class="lim">lim<small>t→∞</small></span> [−e<sup>−x</sup>]<span class="lm"><span>t</span><span>0</span></span> = <span class="lim">lim<small>t→∞</small></span> (1 − e<sup>−t</sup>) = 1</span>. It converges.</div></details>
+</article>
+
+<article class="les" id="l68">
+<header><h3><small>6.8</small>Sequences and series: infinitely many terms can add to a finite total</h3><label class="done"><input type="checkbox" data-id="l68"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> series let you write eˣ and sin x as never-ending polynomials. That's how calculators and computers actually evaluate them.</p>
+<div class="cols">
+<div>
+<span class="key m">Σ<span class="lm"><span>∞</span><span>n=0</span></span> a r<sup>n</sup> = <span class="fr"><span>a</span><span>1 − r</span></span>&ensp;when |r| &lt; 1</span>
+<p style="margin-top:12px">A <b>sequence</b> is a list <span class="m">a<sub>1</sub>, a<sub>2</sub>, …</span>; a <b>series</b> adds it up. The partial sum <span class="m">S<sub>n</sub></span> is the total of the first n terms, and the series converges if <span class="m">S<sub>n</sub></span> has a finite limit. The geometric series above diverges when <span class="m">|r| ≥ 1</span>. The p-series <span class="m">Σ 1/n<sup>p</sup></span> converges exactly when p > 1, so the harmonic series <span class="m">Σ 1/n</span> diverges.</p>
+<h4>Steps for a first look</h4><ol class="steps">
+<li>Do the terms go to 0? If not, the series diverges. Stop. (If they do, keep going: that alone proves nothing.)</li>
+<li>Is it geometric, each term the previous times r? Use <span class="m">a/(1 − r)</span> if |r| &lt; 1.</li>
+<li>Is it a p-series? It converges if p > 1.</li>
+<li>Otherwise use a test from lesson 6.9.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">1 + 1/2 + 1/4 + 1/8 + …</span><span class="note">a = 1, r = 1/2</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>1</span><span>1 − 1/2</span></span> = 2</span><span class="note">geometric sum</span></div>
+<div class="ln"><span class="m">0.999… = 9/10 + 9/100 + …</span><span class="note">a = 9/10, r = 1/10</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>9/10</span><span>1 − 1/10</span></span> = 1</span><span class="note">exactly 1</span></div>
+<div class="ln"><span class="m">Σ <span class="fr"><span>n</span><span>n + 1</span></span></span><span class="note">terms → 1, not 0</span></div>
+<div class="ln"><span class="m">diverges</span><span class="note">divergence test</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: Σ 3(−2/3)ⁿ for n = 0 to ∞</summary><div class="a">Geometric with a = 3, r = −2/3: <span class="m">3/(1 + 2/3) = 9/5</span>.</div></details>
+</article>
+
+<article class="les" id="l69">
+<header><h3><small>6.9</small>Convergence tests: match the test to the terms</h3><label class="done"><input type="checkbox" data-id="l69"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> before you use a series you need to know it converges, and for power series, for which x.</p>
+<div class="scroll"><table>
+<thead><tr><th>Test</th><th>Use it when</th><th>Conclusion</th></tr></thead>
+<tbody>
+<tr><td>Integral</td><td>a<sub>n</sub> = f(n) with f positive and decreasing</td><td>The series and <span class="m">∫<span class="lm"><span>∞</span><span>1</span></span> f dx</span> both converge or both diverge</td></tr>
+<tr><td>Comparison</td><td>terms are clearly bigger or smaller than a known series</td><td>Smaller than a convergent one converges; bigger than a divergent one diverges</td></tr>
+<tr><td>Limit comparison</td><td>terms behave like b<sub>n</sub> for large n</td><td>If <span class="m">lim a<sub>n</sub>/b<sub>n</sub></span> is finite and positive, both behave the same</td></tr>
+<tr><td>Alternating series</td><td>signs alternate and |a<sub>n</sub>| shrinks to 0</td><td>Converges</td></tr>
+<tr><td>Ratio</td><td>factorials or powers like n! and 2<sup>n</sup></td><td><span class="m">L = lim |a<sub>n+1</sub>/a<sub>n</sub>|</span>: L &lt; 1 converges, L > 1 diverges, L = 1 tells you nothing</td></tr>
+<tr><td>Root</td><td>the whole term is raised to the nth power</td><td>Same as ratio, with <span class="m">L = lim |a<sub>n</sub>|<sup>1/n</sup></span></td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div>
+<p>If <span class="m">Σ|a<sub>n</sub>|</span> converges, the series converges <b>absolutely</b>. If only the signed version converges, it's <b>conditionally</b> convergent.</p>
+<h4>Steps to pick a test</h4><ol class="steps">
+<li>Run the divergence test from lesson 6.8.</li>
+<li>Spot geometric or p-series.</li>
+<li>Factorials or exponentials: ratio test.</li>
+<li>A fraction of polynomials in n: limit comparison with the p-series from the leading powers.</li>
+<li>Alternating signs: alternating series test.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">Σ 2<sup>n</sup>/n!: <span class="fr"><span>2<sup>n+1</sup>/(n + 1)!</span><span>2<sup>n</sup>/n!</span></span> = <span class="fr"><span>2</span><span>n + 1</span></span> → 0</span><span class="note">ratio test</span></div>
+<div class="ln"><span class="m">L = 0 &lt; 1 → converges</span><span class="note">its sum from n = 0 is e²</span></div>
+<div class="ln"><span class="m">Σ <span class="fr"><span>n + 1</span><span>n<sup>3</sup> + 2</span></span> behaves like Σ 1/n<sup>2</sup></span><span class="note">leading powers n/n³</span></div>
+<div class="ln"><span class="m">ratio of terms → 1 → converges</span><span class="note">limit comparison, p = 2</span></div>
+<div class="ln"><span class="m">1 − 1/2 + 1/3 − 1/4 + …</span><span class="note">alternating, terms shrink to 0</span></div>
+<div class="ln"><span class="m">converges (to ln 2)</span><span class="note">conditionally: Σ1/n diverges</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: does Σ n/3ⁿ converge?</summary><div class="a">Ratio test: <span class="m">(n + 1)/(3n) → 1/3 &lt; 1</span>, so it converges.</div></details>
+</article>
+
+<article class="les" id="l610">
+<header><h3><small>6.10</small>Taylor series: write a function as an infinite polynomial</h3><label class="done"><input type="checkbox" data-id="l610"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> Taylor polynomials are how computers compute sin, eˣ and ln, and they're the standard way to simplify physics, as in the small-angle rule sin θ ≈ θ.</p>
+<div class="widget">
+<div class="fig"><svg id="ys" role="img" aria-label="A function in blue and its Taylor polynomial in red"></svg></div>
+<div class="pan">
+<h4>Taylor playground</h4>
+<select id="yf" aria-label="Function to approximate">
+<option value="sin">f(x) = sin x</option>
+<option value="cos">f(x) = cos x</option>
+<option value="exp">f(x) = eˣ</option>
+<option value="ln">f(x) = ln(1 + x)</option>
+</select>
+<div class="ctl"><label for="yn">Degree n <output id="o-yn">3</output></label><input type="range" id="yn" min="0" max="15" step="1" value="3"></div>
+<div class="ctl"><label for="yx">Evaluate at x <output id="o-yx">2</output></label><input type="range" id="yx" min="-7.5" max="7.5" step="0.01" value="2"></div>
+<p class="eq m" id="yeq">T<sub>3</sub>(x) = x − x<sup>3</sup>/3!</p>
+<ul class="ro">
+<li><i class="sw b"></i><span>f(x)</span><b id="y-f"></b></li>
+<li><i class="sw r"></i><span>T<sub>n</sub>(x)</span><b id="y-t"></b></li>
+<li><i class="sw n"></i><span>Error</span><b id="y-e"></b></li>
+</ul>
+<p class="hint" id="y-note"></p>
+</div>
+</div>
+<div class="cols">
+<div>
+<span class="key m">f(x) = Σ<span class="lm"><span>∞</span><span>n=0</span></span> <span class="fr"><span>f<sup>(n)</sup>(a)</span><span>n!</span></span> (x − a)<sup>n</sup></span>
+<div class="scroll" style="margin-top:12px"><table>
+<thead><tr><th>Series at a = 0</th><th>Valid for</th></tr></thead>
+<tbody>
+<tr><td class="m">e<sup>x</sup> = 1 + x + x<sup>2</sup>/2! + x<sup>3</sup>/3! + …</td><td>all x</td></tr>
+<tr><td class="m">sin x = x − x<sup>3</sup>/3! + x<sup>5</sup>/5! − …</td><td>all x</td></tr>
+<tr><td class="m">cos x = 1 − x<sup>2</sup>/2! + x<sup>4</sup>/4! − …</td><td>all x</td></tr>
+<tr><td class="m">1/(1 − x) = 1 + x + x<sup>2</sup> + x<sup>3</sup> + …</td><td class="m">|x| &lt; 1</td></tr>
+<tr><td class="m">ln(1 + x) = x − x<sup>2</sup>/2 + x<sup>3</sup>/3 − …</td><td class="m">−1 &lt; x ≤ 1</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">A <b>power series</b> <span class="m">Σ c<sub>n</sub>(x − a)<sup>n</sup></span> converges for <span class="m">|x − a| &lt; R</span>, its radius of convergence. Find R with the ratio test.</p>
+<h4>Steps to build a Taylor polynomial</h4><ol class="steps">
+<li>Pick the center a, usually 0.</li>
+<li>Compute <span class="m">f(a), f′(a), f″(a), …</span> up to the degree you need.</li>
+<li>Divide the nth derivative by n! and multiply by <span class="m">(x − a)<sup>n</sup></span>.</li>
+<li>Add the terms. More terms give accuracy over a wider range.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">f = e<sup>x</sup>: every derivative is e<sup>x</sup> = 1 at 0</span><span class="note">all coefficients 1/n!</span></div>
+<div class="ln"><span class="m">e<sup>x</sup> = Σ x<sup>n</sup>/n!</span><span class="note">the series</span></div>
+<div class="ln"><span class="m">e ≈ 1 + 1 + 1/2 + 1/6 + 1/24 = 2.7083</span><span class="note">x = 1, degree 4</span></div>
+<div class="ln"><span class="m">true e = 2.71828…</span><span class="note">degree 8 gets 5 decimals</span></div>
+<div class="ln"><span class="m">sin 0.1 ≈ 0.1 − 0.001/6 = 0.0998333</span><span class="note">degree 3</span></div>
+<div class="ln"><span class="m">true 0.0998334…</span><span class="note">two terms, off by under 10⁻⁷</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find the series for e^(−x²) without differentiating</summary><div class="a">Substitute <span class="m">−x<sup>2</sup></span> into the eˣ series: <span class="m">1 − x<sup>2</sup> + x<sup>4</sup>/2! − x<sup>6</sup>/3! + …</span>. This function has no elementary antiderivative, but its series integrates term by term, which is how the bell-curve probabilities are computed.</div></details>
+</article>
+
+<article class="les" id="l611">
+<header><h3><small>6.11</small>Parametric and polar curves</h3><label class="done"><input type="checkbox" data-id="l611"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> motion paths, orbits, spirals and antenna or microphone pickup patterns are easier to describe with a time parameter or an angle than as y = f(x).</p>
+<div class="cols">
+<div>
+<p><b>Parametric:</b> <span class="m">x = x(t), y = y(t)</span>. Slope <span class="m">dy/dx = (dy/dt)/(dx/dt)</span>. Arc length <span class="m">L = ∫ √((dx/dt)<sup>2</sup> + (dy/dt)<sup>2</sup>) dt</span>. For an ordinary graph y = f(x) that becomes <span class="m">L = ∫ √(1 + f′(x)<sup>2</sup>) dx</span>.</p>
+<p><b>Polar:</b> a point is (r, θ), with <span class="m">x = r cos θ</span>, <span class="m">y = r sin θ</span> and <span class="m">r<sup>2</sup> = x<sup>2</sup> + y<sup>2</sup></span>. Area swept out: <span class="m">A = ½ ∫ r<sup>2</sup> dθ</span>.</p>
+<h4>Steps for a parametric slope and length</h4><ol class="steps">
+<li>Differentiate x(t) and y(t).</li>
+<li>Slope: divide dy/dt by dx/dt.</li>
+<li>Length: integrate <span class="m">√(x′<sup>2</sup> + y′<sup>2</sup>)</span> over the t-interval.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">x = 3 cos t, y = 3 sin t, 0 ≤ t ≤ 2π</span><span class="note">circle of radius 3</span></div>
+<div class="ln"><span class="m">x′ = −3 sin t, y′ = 3 cos t</span><span class="note">differentiate</span></div>
+<div class="ln"><span class="m">√(9 sin<sup>2</sup>t + 9 cos<sup>2</sup>t) = 3</span><span class="note">constant speed</span></div>
+<div class="ln"><span class="m">L = ∫<span class="lm"><span>2π</span><span>0</span></span> 3 dt = 6π</span><span class="note">the circumference 2π · 3 ✓</span></div>
+<div class="ln"><span class="m">slope at t = π/4: <span class="fr"><span>3 cos t</span><span>−3 sin t</span></span> = −1</span><span class="note">dy/dt ÷ dx/dt</span></div>
+<div class="ln"><span class="m">cardioid r = 1 + cos θ: A = ½∫<span class="lm"><span>2π</span><span>0</span></span> (1 + cos θ)<sup>2</sup> dθ</span><span class="note">a cardioid mic's pattern</span></div>
+<div class="ln"><span class="m">= ½(2π + 0 + π) = 3π/2</span><span class="note">expand; cos² integrates to π</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: convert the polar curve r = 4 sin θ to x and y</summary><div class="a">Multiply by r: <span class="m">r<sup>2</sup> = 4r sin θ</span>, so <span class="m">x<sup>2</sup> + y<sup>2</sup> = 4y</span>, or <span class="m">x<sup>2</sup> + (y − 2)<sup>2</sup> = 4</span>: a circle centered at (0, 2) with radius 2.</div></details>
+</article>
+
+<article class="les" id="l612">
+<header><h3><small>6.12</small>Separable differential equations: separate, then integrate both sides</h3><label class="done"><input type="checkbox" data-id="l612"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> a differential equation links a quantity to its own rate of change. RC circuits, battery self-discharge, cooling and population growth are all first-order equations like these.</p>
+<div class="cols">
+<div>
+<span class="key m"><span class="fr"><span>dy</span><span>dx</span></span> = g(x) h(y)&ensp;→&ensp;∫ <span class="fr"><span>dy</span><span>h(y)</span></span> = ∫ g(x) dx</span>
+<h4>Steps</h4><ol class="steps">
+<li>Move every y (with dy) to one side and every x (with dx) to the other.</li>
+<li>Integrate both sides. One + C is enough.</li>
+<li>Solve for y if you can.</li>
+<li>Use the starting value to find C.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">dy/dt = ky, y(0) = y<sub>0</sub></span><span class="note">rate proportional to amount</span></div>
+<div class="ln"><span class="m">dy/y = k dt → ln|y| = kt + C</span><span class="note">separate, integrate</span></div>
+<div class="ln"><span class="m">y = y<sub>0</sub> e<sup>kt</sup></span><span class="note">exponential growth or decay</span></div>
+<div class="ln"><span class="m">capacitor: dV/dt = −V/(RC) → V = V<sub>0</sub> e<sup>−t/RC</sup></span><span class="note">k = −1/RC, as in lesson 2.4</span></div>
+<div class="ln"><span class="m">dy/dx = x/y, y(0) = 2 → y dy = x dx</span><span class="note">separate</span></div>
+<div class="ln"><span class="m">y<sup>2</sup>/2 = x<sup>2</sup>/2 + C → y = √(x<sup>2</sup> + 4)</span><span class="note">y(0) = 2 gives C = 2</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: solve dy/dx = 2xy with y(0) = 3</summary><div class="a"><span class="m">dy/y = 2x dx → ln|y| = x<sup>2</sup> + C → y = 3e<sup>x²</sup></span></div></details>
+</article>
+
+</div></section>
+<!-- PART 7 -->
+<section class="band ph" id="calc3"><div class="wrap">
+<h2>Calculus III: calculus in more than one dimension</h2>
+<p>Real quantities depend on more than one input: Wi-Fi signal strength varies across a floor plan, temperature with position and time. Calculus III extends derivatives and integrals to many variables and to vector fields, and ends with the theorems that tie them all together.</p>
+</div></section>
+<section class="band"><div class="wrap">
+
+<article class="les" id="l71">
+<header><h3><small>7.1</small>Vectors: length, dot product and cross product</h3><label class="done"><input type="checkbox" data-id="l71"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> everything in Calculus III is written with vectors: positions, velocities, gradients, forces and fields.</p>
+<div class="cols">
+<div>
+<p>A vector <span class="m">v = ⟨v<sub>1</sub>, v<sub>2</sub>, v<sub>3</sub>⟩</span> has length <span class="m">|v| = √(v<sub>1</sub><sup>2</sup> + v<sub>2</sub><sup>2</sup> + v<sub>3</sub><sup>2</sup>)</span>. Dividing by its length gives a unit vector, length 1, same direction.</p>
+<div class="scroll"><table>
+<thead><tr><th>Product</th><th>Formula</th><th>Tells you</th></tr></thead>
+<tbody>
+<tr><td>Dot</td><td class="m">u · v = u<sub>1</sub>v<sub>1</sub> + u<sub>2</sub>v<sub>2</sub> + u<sub>3</sub>v<sub>3</sub> = |u||v| cos θ</td><td>the angle; 0 means perpendicular</td></tr>
+<tr><td>Cross</td><td class="m">u × v = ⟨u<sub>2</sub>v<sub>3</sub> − u<sub>3</sub>v<sub>2</sub>, u<sub>3</sub>v<sub>1</sub> − u<sub>1</sub>v<sub>3</sub>, u<sub>1</sub>v<sub>2</sub> − u<sub>2</sub>v<sub>1</sub>⟩</td><td>a vector perpendicular to both; its length is the parallelogram's area</td></tr>
+</tbody></table></div>
+<h4>Steps to find the angle between two vectors</h4><ol class="steps">
+<li>Compute the dot product u · v.</li>
+<li>Compute both lengths |u| and |v|.</li>
+<li>Divide: <span class="m">cos θ = u · v / (|u||v|)</span>, then take arccos.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: u = ⟨1, 2, 2⟩, v = ⟨2, 0, 1⟩</h4>
+<div class="ln"><span class="m">u · v = 2 + 0 + 2 = 4</span><span class="note">dot product</span></div>
+<div class="ln"><span class="m">|u| = 3, |v| = √5</span><span class="note">lengths</span></div>
+<div class="ln"><span class="m">cos θ = 4/(3√5) ≈ 0.596 → θ ≈ 53.4°</span><span class="note">angle</span></div>
+<div class="ln"><span class="m">u × v = ⟨2·1 − 2·0, 2·2 − 1·1, 1·0 − 2·2⟩</span><span class="note">cross product pattern</span></div>
+<div class="ln"><span class="m">= ⟨2, 3, −4⟩</span><span class="note">dots with u and v are both 0 ✓</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: are ⟨3, −1, 2⟩ and ⟨1, 5, 1⟩ perpendicular?</summary><div class="a">Yes: <span class="m">3 − 5 + 2 = 0</span>.</div></details>
+</article>
+
+<article class="les" id="l72">
+<header><h3><small>7.2</small>Lines, planes and curves in space</h3><label class="done"><input type="checkbox" data-id="l72"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> tangent lines, tangent planes and the paths of moving objects are the geometry the rest of the course is built on.</p>
+<div class="cols">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Object</th><th>Equation</th></tr></thead>
+<tbody>
+<tr><td>Line through P, direction v</td><td class="m">r(t) = P + t v</td></tr>
+<tr><td>Plane through (x<sub>0</sub>, y<sub>0</sub>, z<sub>0</sub>), normal ⟨a, b, c⟩</td><td class="m">a(x − x<sub>0</sub>) + b(y − y<sub>0</sub>) + c(z − z<sub>0</sub>) = 0</td></tr>
+<tr><td>Curve</td><td class="m">r(t) = ⟨x(t), y(t), z(t)⟩</td></tr>
+<tr><td>Velocity, speed, acceleration</td><td class="m">r′(t), |r′(t)|, r″(t)</td></tr>
+</tbody></table></div>
+<h4>Steps for the plane through three points</h4><ol class="steps">
+<li>Make two vectors from the points: <span class="m">PQ</span> and <span class="m">PR</span>.</li>
+<li>Their cross product is a normal vector n.</li>
+<li>Put n and P into the plane equation.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">P(1, 0, 0), Q(0, 1, 0), R(0, 0, 1)</span><span class="note">three points</span></div>
+<div class="ln"><span class="m">PQ = ⟨−1, 1, 0⟩, PR = ⟨−1, 0, 1⟩</span><span class="note">two vectors in the plane</span></div>
+<div class="ln"><span class="m">PQ × PR = ⟨1, 1, 1⟩</span><span class="note">normal</span></div>
+<div class="ln"><span class="m">(x − 1) + y + z = 0 → x + y + z = 1</span><span class="note">plane</span></div>
+<div class="ln"><span class="m">helix r(t) = ⟨cos t, sin t, t⟩</span><span class="note">a spring or coil</span></div>
+<div class="ln"><span class="m">r′ = ⟨−sin t, cos t, 1⟩, speed √2</span><span class="note">constant speed</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: where does the line through (2, −1, 3) with direction ⟨1, 4, −2⟩ hit the plane z = 0?</summary><div class="a"><span class="m">r(t) = ⟨2 + t, −1 + 4t, 3 − 2t⟩</span>. Set <span class="m">3 − 2t = 0</span>: t = 1.5, giving (3.5, 5, 0).</div></details>
+</article>
+
+<article class="les" id="l73">
+<header><h3><small>7.3</small>Partial derivatives: change one input, hold the rest still</h3><label class="done"><input type="checkbox" data-id="l73"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> with two or more inputs, you measure change one direction at a time. Every later lesson builds on this.</p>
+<div class="cols">
+<div>
+<p>For <span class="m">f(x, y)</span>, the partial derivative <span class="m">∂f/∂x</span> (also written <span class="m">f<sub>x</sub></span>) is the slope in the x-direction with y frozen. Second partials are <span class="m">f<sub>xx</sub>, f<sub>yy</sub>, f<sub>xy</sub></span>, and for smooth functions <span class="m">f<sub>xy</sub> = f<sub>yx</sub></span>. The multivariable chain rule: if x and y depend on t, then <span class="m">dz/dt = f<sub>x</sub> · dx/dt + f<sub>y</sub> · dy/dt</span>.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Pick the variable you're differentiating by.</li>
+<li>Treat every other variable as a fixed number.</li>
+<li>Use the ordinary rules from lesson 4.3.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: f(x, y) = x²y + sin(xy)</h4>
+<div class="ln"><span class="m">f<sub>x</sub> = 2xy + y cos(xy)</span><span class="note">y is a constant</span></div>
+<div class="ln"><span class="m">f<sub>y</sub> = x<sup>2</sup> + x cos(xy)</span><span class="note">x is a constant</span></div>
+<div class="ln"><span class="m">f<sub>xy</sub> = 2x + cos(xy) − xy sin(xy)</span><span class="note">∂/∂y of f<sub>x</sub></span></div>
+<div class="ln"><span class="m">f<sub>yx</sub> = 2x + cos(xy) − xy sin(xy)</span><span class="note">same, as promised</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: find f_x and f_y for f(x, y) = x³ + 3xy²</summary><div class="a"><span class="m">f<sub>x</sub> = 3x<sup>2</sup> + 3y<sup>2</sup></span> and <span class="m">f<sub>y</sub> = 6xy</span>.</div></details>
+</article>
+
+<article class="les" id="l74">
+<header><h3><small>7.4</small>The gradient points uphill, steepest first</h3><label class="done"><input type="checkbox" data-id="l74"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> the gradient packs all the partial derivatives into one vector that points straight uphill. It gives tangent planes and directional rates, and gradient descent, the method that trains machine-learning models, just walks against it.</p>
+<div class="widget">
+<div class="fig gfig"><svg id="gs" role="img" aria-label="Shaded map of a function of x and y with gradient arrows"></svg></div>
+<div class="pan">
+<h4>Gradient map</h4>
+<select id="gf" aria-label="Function of x and y">
+<option value="bowl">f = x² + y²</option>
+<option value="saddle">f = x² − y²</option>
+<option value="hill">f = 4e^(−(x² + y²)/4)</option>
+<option value="waves">f = sin x + cos y</option>
+</select>
+<p class="hint" style="margin-top:10px">Stronger blue means higher. Each band is one step in height, so the band edges are level curves. Drag on the map to move the point.</p>
+<ul class="ro">
+<li><i class="sw p"></i><span>Point (x, y)</span><b id="g-pt"></b></li>
+<li><i class="sw n"></i><span>f(x, y)</span><b id="g-f"></b></li>
+<li><i class="sw r"></i><span>∇f = ⟨f<sub>x</sub>, f<sub>y</sub>⟩</span><b id="g-g"></b></li>
+<li><i class="sw n"></i><span>Steepest rate |∇f|</span><b id="g-m"></b></li>
+</ul>
+</div>
+</div>
+<div class="cols">
+<div>
+<span class="key m">∇f = ⟨f<sub>x</sub>, f<sub>y</sub>⟩&emsp;D<sub>u</sub>f = ∇f · u</span>
+<p style="margin-top:12px">The directional derivative <span class="m">D<sub>u</sub>f</span> is the slope in the direction of a unit vector u. It's largest, equal to <span class="m">|∇f|</span>, when u points along ∇f, and ∇f always crosses level curves at right angles. Tangent plane at <span class="m">(x<sub>0</sub>, y<sub>0</sub>)</span>: <span class="m">z − z<sub>0</sub> = f<sub>x</sub>(x − x<sub>0</sub>) + f<sub>y</sub>(y − y<sub>0</sub>)</span>.</p>
+<h4>Steps for a directional derivative</h4><ol class="steps">
+<li>Compute ∇f at the point.</li>
+<li>Turn the direction into a unit vector u by dividing by its length.</li>
+<li>Dot them: <span class="m">D<sub>u</sub>f = ∇f · u</span>.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: f = x² + y² at (1, 2)</h4>
+<div class="ln"><span class="m">∇f = ⟨2x, 2y⟩ = ⟨2, 4⟩</span><span class="note">the map starts here</span></div>
+<div class="ln"><span class="m">direction ⟨3, 4⟩ → u = ⟨3/5, 4/5⟩</span><span class="note">length 5</span></div>
+<div class="ln"><span class="m">D<sub>u</sub>f = 6/5 + 16/5 = 4.4</span><span class="note">dot product</span></div>
+<div class="ln"><span class="m">max rate |∇f| = √20 ≈ 4.47</span><span class="note">along ⟨2, 4⟩</span></div>
+<div class="ln"><span class="m">tangent plane: z = 2x + 4y − 5</span><span class="note">through (1, 2, 5)</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: for f = x² − y² at (1, 1), which way is uphill fastest, and how steep?</summary><div class="a"><span class="m">∇f = ⟨2, −2⟩</span>, at rate <span class="m">|∇f| = 2√2 ≈ 2.83</span>. Pick the saddle on the map and drag to (1, 1) to see it.</div></details>
+</article>
+
+<article class="les" id="l75">
+<header><h3><small>7.5</small>Optimization in several variables, with and without constraints</h3><label class="done"><input type="checkbox" data-id="l75"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> finding the best design under a constraint, such as least material, most area or lowest cost, is the main practical use of multivariable derivatives.</p>
+<div class="cols">
+<div>
+<span class="key m">D = f<sub>xx</sub> f<sub>yy</sub> − (f<sub>xy</sub>)<sup>2</sup></span>
+<p style="margin-top:12px">At a critical point (where <span class="m">∇f = 0</span>): D > 0 with <span class="m">f<sub>xx</sub> > 0</span> is a min, D > 0 with <span class="m">f<sub>xx</sub> &lt; 0</span> is a max, D &lt; 0 is a saddle, and D = 0 tells you nothing. With a constraint g = c, use <b>Lagrange multipliers</b>: solve <span class="m">∇f = λ∇g</span> together with <span class="m">g = c</span>.</p>
+<h4>Steps without a constraint</h4><ol class="steps">
+<li>Solve <span class="m">f<sub>x</sub> = 0</span> and <span class="m">f<sub>y</sub> = 0</span> together.</li>
+<li>Compute <span class="m">f<sub>xx</sub>, f<sub>yy</sub>, f<sub>xy</sub></span> at each critical point.</li>
+<li>Classify each one with D.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">f = x<sup>2</sup> + xy + y<sup>2</sup> − 3x</span><span class="note">start</span></div>
+<div class="ln"><span class="m">2x + y − 3 = 0, x + 2y = 0</span><span class="note">f<sub>x</sub> = 0, f<sub>y</sub> = 0</span></div>
+<div class="ln"><span class="m">x = 2, y = −1</span><span class="note">solve together</span></div>
+<div class="ln"><span class="m">D = 2 · 2 − 1<sup>2</sup> = 3 > 0, f<sub>xx</sub> > 0</span><span class="note">a min, f(2, −1) = −3</span></div>
+<p>With a constraint: maximize xy when x + y = 10.</p>
+<div class="ln"><span class="m">⟨y, x⟩ = λ⟨1, 1⟩ → x = y</span><span class="note">∇f = λ∇g</span></div>
+<div class="ln"><span class="m">x = y = 5, xy = 25</span><span class="note">use x + y = 10</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: classify the critical point of f = x² − y²</summary><div class="a">At (0, 0): <span class="m">f<sub>xx</sub> = 2, f<sub>yy</sub> = −2, f<sub>xy</sub> = 0</span>, so <span class="m">D = −4 &lt; 0</span>: a saddle. The gradient map in lesson 7.4 shows its shape.</div></details>
+</article>
+
+<article class="les" id="l76">
+<header><h3><small>7.6</small>Double integrals add up a quantity spread over an area</h3><label class="done"><input type="checkbox" data-id="l76"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> double integrals total anything spread over a region: the mass of a plate, average signal strength over a floor plan, a probability over an area.</p>
+<div class="cols">
+<div>
+<span class="key m">∬<sub>R</sub> f dA = ∫<span class="lm"><span>b</span><span>a</span></span> ∫<span class="lm"><span>g₂(x)</span><span>g₁(x)</span></span> f(x, y) dy dx</span>
+<p style="margin-top:12px">With f = 1 it gives the area of R. Over circles and rings use polar coordinates, where <span class="m">dA = r dr dθ</span>. Don't forget that extra r.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Sketch the region R and choose an order, dy dx or dx dy.</li>
+<li>Set the inner limits as functions of the outer variable. The outer limits are plain numbers.</li>
+<li>Do the inner integral, treating the outer variable as a constant.</li>
+<li>Integrate the result over the outer limits.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">∫<span class="lm"><span>1</span><span>0</span></span> ∫<span class="lm"><span>2</span><span>0</span></span> (x + y) dy dx</span><span class="note">a rectangle</span></div>
+<div class="ln"><span class="m">inner: [xy + y<sup>2</sup>/2]<span class="lm"><span>2</span><span>0</span></span> = 2x + 2</span><span class="note">x held constant</span></div>
+<div class="ln"><span class="m">outer: ∫<span class="lm"><span>1</span><span>0</span></span> (2x + 2) dx = 3</span><span class="note">integrate in x</span></div>
+<div class="ln"><span class="m">∬ (x<sup>2</sup> + y<sup>2</sup>) dA over the disk r ≤ 2</span><span class="note">switch to polar</span></div>
+<div class="ln"><span class="m">= ∫<span class="lm"><span>2π</span><span>0</span></span> ∫<span class="lm"><span>2</span><span>0</span></span> r<sup>2</sup> · r dr dθ = 2π · 4 = 8π</span><span class="note">x² + y² = r², dA = r dr dθ</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: integrate xy over the triangle 0 ≤ y ≤ x ≤ 1</summary><div class="a"><span class="m">∫<span class="lm"><span>1</span><span>0</span></span> ∫<span class="lm"><span>x</span><span>0</span></span> xy dy dx = ∫<span class="lm"><span>1</span><span>0</span></span> x · x<sup>2</sup>/2 dx = 1/8</span></div></details>
+</article>
+
+<article class="les" id="l77">
+<header><h3><small>7.7</small>Triple integrals, with coordinates that fit the shape</h3><label class="done"><input type="checkbox" data-id="l77"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> volumes, masses and balance points of solid objects need three dimensions, and round objects need round coordinates.</p>
+<div class="cols">
+<div>
+<div class="scroll"><table>
+<thead><tr><th>Coordinates</th><th>Conversion</th><th>dV</th></tr></thead>
+<tbody>
+<tr><td>Rectangular, for boxes</td><td class="m">x, y, z</td><td class="m">dx dy dz</td></tr>
+<tr><td>Cylindrical, for cylinders and cones</td><td class="m">x = r cos θ, y = r sin θ, z = z</td><td class="m">r dz dr dθ</td></tr>
+<tr><td>Spherical, for spheres</td><td class="m">x = ρ sin φ cos θ, y = ρ sin φ sin θ, z = ρ cos φ</td><td class="m">ρ<sup>2</sup> sin φ dρ dφ dθ</td></tr>
+</tbody></table></div>
+<h4>Steps</h4><ol class="steps">
+<li>Describe the solid with inequalities, in the coordinates that match its shape.</li>
+<li>Write dV with its extra factor: r, or <span class="m">ρ<sup>2</sup> sin φ</span>.</li>
+<li>Integrate from the inside out, one variable at a time.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">sphere of radius a: ∫<span class="lm"><span>2π</span><span>0</span></span> ∫<span class="lm"><span>π</span><span>0</span></span> ∫<span class="lm"><span>a</span><span>0</span></span> ρ<sup>2</sup> sin φ dρ dφ dθ</span><span class="note">spherical</span></div>
+<div class="ln"><span class="m">= <span class="fr"><span>a<sup>3</sup></span><span>3</span></span> · 2 · 2π = <span class="fr"><span>4</span><span>3</span></span>πa<sup>3</sup></span><span class="note">each integral separates</span></div>
+<div class="ln"><span class="m">cylinder r ≤ 2, 0 ≤ z ≤ 5: ∫<span class="lm"><span>2π</span><span>0</span></span> ∫<span class="lm"><span>2</span><span>0</span></span> ∫<span class="lm"><span>5</span><span>0</span></span> r dz dr dθ</span><span class="note">cylindrical</span></div>
+<div class="ln"><span class="m">= 2π · 2 · 5 = 20π</span><span class="note">matches πr²h ✓</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∭ xyz dV over the box [0, 1] × [0, 2] × [0, 3]</summary><div class="a">It separates: <span class="m">(½)(2)(9/2) = 9/2</span>.</div></details>
+</article>
+
+<article class="les" id="l78">
+<header><h3><small>7.8</small>Vector fields and line integrals: the work a field does along a path</h3><label class="done"><input type="checkbox" data-id="l78"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> a vector field puts an arrow at every point: wind, water flow, electric and magnetic fields. A line integral totals the field's push along a path, which is work, or voltage around a circuit.</p>
+<div class="cols">
+<div>
+<span class="key m">W = ∫<sub>C</sub> F · dr = ∫<span class="lm"><span>b</span><span>a</span></span> F(r(t)) · r′(t) dt</span>
+<p style="margin-top:12px">If <span class="m">F = ∇f</span> for some f, the field is <b>conservative</b>: <span class="m">∫<sub>C</sub> F · dr = f(end) − f(start)</span> for any path. In 2D, <span class="m">F = ⟨P, Q⟩</span> on a region without holes is conservative exactly when <span class="m">∂P/∂y = ∂Q/∂x</span>. The gradient map in lesson 7.4 draws a conservative field.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Parametrize the path as r(t) for a ≤ t ≤ b.</li>
+<li>Substitute x(t) and y(t) into F, and compute r′(t).</li>
+<li>Dot F(r(t)) with r′(t).</li>
+<li>Integrate over t. If F is conservative, skip all this and evaluate f at the ends.</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">F = ⟨−y, x⟩ around r = ⟨cos t, sin t⟩</span><span class="note">a swirl, unit circle</span></div>
+<div class="ln"><span class="m">F(r) = ⟨−sin t, cos t⟩, r′ = ⟨−sin t, cos t⟩</span><span class="note">substitute</span></div>
+<div class="ln"><span class="m">F · r′ = sin<sup>2</sup>t + cos<sup>2</sup>t = 1</span><span class="note">dot</span></div>
+<div class="ln"><span class="m">W = ∫<span class="lm"><span>2π</span><span>0</span></span> 1 dt = 2π</span><span class="note">not 0, so not conservative</span></div>
+<div class="ln"><span class="m">F = ⟨2x, 2y⟩ = ∇(x<sup>2</sup> + y<sup>2</sup>)</span><span class="note">conservative</span></div>
+<div class="ln"><span class="m">(0, 0) to (3, 4): W = 25 − 0 = 25</span><span class="note">any path</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: is F = ⟨y, x⟩ conservative? If so, find the work from (1, 1) to (2, 3)</summary><div class="a"><span class="m">∂P/∂y = 1 = ∂Q/∂x</span>, so yes, with <span class="m">f = xy</span>. Work <span class="m">= 6 − 1 = 5</span>.</div></details>
+</article>
+
+<article class="les" id="l79">
+<header><h3><small>7.9</small>Green's theorem: the circulation around a loop equals the swirl inside</h3><label class="done"><input type="checkbox" data-id="l79"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> it's the first of the big theorems that trade an integral around a boundary for an integral over the inside: the Fundamental Theorem, one dimension up.</p>
+<div class="cols">
+<div>
+<span class="key m">∮<sub>C</sub> P dx + Q dy = ∬<sub>R</sub> <span class="fr"><span>∂Q</span><span>∂x</span></span> − <span class="fr"><span>∂P</span><span>∂y</span></span> dA</span>
+<p style="margin-top:12px">C runs counterclockwise around the region R. A bonus: <span class="m">Area = ½ ∮ (x dy − y dx)</span>, which is how a planimeter measures area by tracing a boundary.</p>
+<h4>Steps</h4><ol class="steps">
+<li>Check that the curve is closed, doesn't cross itself and runs counterclockwise.</li>
+<li>Identify P and Q.</li>
+<li>Compute <span class="m">∂Q/∂x − ∂P/∂y</span>.</li>
+<li>Integrate that over the inside, in polar coordinates for disks.</li>
+</ol></div>
+<div class="ex"><h4>Worked example: F = ⟨−y, x⟩ around the unit circle</h4>
+<div class="ln"><span class="m">P = −y, Q = x</span><span class="note">identify</span></div>
+<div class="ln"><span class="m">∂Q/∂x − ∂P/∂y = 1 − (−1) = 2</span><span class="note">the swirl</span></div>
+<div class="ln"><span class="m">∬ 2 dA = 2 · π = 2π</span><span class="note">disk area π</span></div>
+<p>The same 2π as the line integral in lesson 7.8, with no parametrizing needed.</p>
+</div>
+</div>
+<details class="qc"><summary>Quick check: ∮ x²y dx + x dy around the square [0, 1] × [0, 1]</summary><div class="a"><span class="m">∂Q/∂x − ∂P/∂y = 1 − x<sup>2</sup></span>, so the answer is <span class="m">∫<span class="lm"><span>1</span><span>0</span></span> ∫<span class="lm"><span>1</span><span>0</span></span> (1 − x<sup>2</sup>) dx dy = 1 − 1/3 = 2/3</span>.</div></details>
+</article>
+
+<article class="les" id="l710">
+<header><h3><small>7.10</small>Stokes' and the Divergence theorem: one idea, all the way up</h3><label class="done"><input type="checkbox" data-id="l710"> Mark done</label></header>
+<p class="why"><b>Why it matters:</b> these close out the course. Flux through a surface is how physics measures flow, and these two theorems are the math inside Maxwell's equations for electricity and magnetism.</p>
+<div class="scroll"><table>
+<thead><tr><th>Theorem</th><th>Statement</th><th>The derivative inside equals the total on the boundary</th></tr></thead>
+<tbody>
+<tr><td>Fundamental Theorem (4.6)</td><td class="m">∫<span class="lm"><span>b</span><span>a</span></span> f′(x) dx = f(b) − f(a)</td><td>an interval and its two endpoints</td></tr>
+<tr><td>Line integrals (7.8)</td><td class="m">∫<sub>C</sub> ∇f · dr = f(end) − f(start)</td><td>a path and its two ends</td></tr>
+<tr><td>Green (7.9)</td><td class="m">∬<sub>R</sub> (Q<sub>x</sub> − P<sub>y</sub>) dA = ∮<sub>C</sub> P dx + Q dy</td><td>a flat region and its boundary loop</td></tr>
+<tr><td>Stokes</td><td class="m">∬<sub>S</sub> (∇ × F) · n dS = ∮<sub>C</sub> F · dr</td><td>a surface and its boundary loop</td></tr>
+<tr><td>Divergence</td><td class="m">∭<sub>E</sub> ∇ · F dV = ∯<sub>S</sub> F · n dS</td><td>a solid and its closed skin</td></tr>
+</tbody></table></div>
+<div class="cols" style="margin-top:22px">
+<div>
+<p>For <span class="m">F = ⟨P, Q, R⟩</span>: the <b>divergence</b> <span class="m">∇ · F = P<sub>x</sub> + Q<sub>y</sub> + R<sub>z</sub></span> measures spreading out, and the <b>curl</b> <span class="m">∇ × F = ⟨R<sub>y</sub> − Q<sub>z</sub>, P<sub>z</sub> − R<sub>x</sub>, Q<sub>x</sub> − P<sub>y</sub>⟩</span> measures rotation. <b>Flux</b> <span class="m">∬ F · n dS</span> is how much of the field passes through a surface.</p>
+<h4>Steps for flux with the Divergence theorem</h4><ol class="steps">
+<li>Check that S is a closed surface around a solid E, with n pointing outward.</li>
+<li>Compute <span class="m">∇ · F</span>.</li>
+<li>Integrate it over the solid (lesson 7.7).</li>
+</ol></div>
+<div class="ex"><h4>Worked examples</h4>
+<div class="ln"><span class="m">F = ⟨x, y, z⟩ out of a sphere of radius a</span><span class="note">field pointing outward</span></div>
+<div class="ln"><span class="m">∇ · F = 1 + 1 + 1 = 3</span><span class="note">divergence</span></div>
+<div class="ln"><span class="m">flux = 3 · <span class="fr"><span>4</span><span>3</span></span>πa<sup>3</sup> = 4πa<sup>3</sup></span><span class="note">3 × volume</span></div>
+<div class="ln"><span class="m">direct check: F · n = a, area 4πa<sup>2</sup></span><span class="note">same 4πa³ ✓</span></div>
+<div class="ln"><span class="m">F = ⟨−y, x, 0⟩: ∇ × F = ⟨0, 0, 2⟩</span><span class="note">the swirl from 7.8, as a vector</span></div>
+</div>
+</div>
+<details class="qc"><summary>Quick check: the flux of F = ⟨2x, 0, 0⟩ out of the unit cube [0, 1]³</summary><div class="a"><span class="m">∇ · F = 2</span>, and the cube's volume is 1, so the flux is 2.</div></details>
+</article>
+
+</div></section>
+
 <section class="band ph nx" id="next"><div class="wrap">
-<h2>Where calculus goes after lesson 4.7</h2>
-<p>These 21 lessons cover the core of Calculus I. Here's what comes next, in the order most courses teach it.</p>
+<h2>Where to go after Calculus III</h2>
+<p>These 50 lessons cover Calculus I, II and III. Calculus is the language of the courses that come after it. These three are the most useful for engineering and IT work.</p>
 <div class="three">
-<div><h3>Rest of Calculus I</h3><p>Implicit differentiation, related rates, L'Hôpital's rule for tricky limits, curve sketching with f′ and f″, and the Mean Value Theorem.</p></div>
-<div><h3>Calculus II</h3><p>Integration by parts, trig substitution, partial fractions, improper integrals, then sequences and series, including Taylor series that turn functions into polynomials.</p></div>
-<div><h3>Calculus III and beyond</h3><p>Partial derivatives, double and triple integrals, vector fields. Then differential equations, which model RC circuits, battery discharge and cooling.</p></div>
+<div><h3>Differential equations</h3><p>Second-order equations, Laplace transforms and systems of equations. This is where RLC circuits, springs, control loops and battery models get solved properly. Lesson 6.12 is the first step.</p></div>
+<div><h3>Linear algebra</h3><p>Vectors and matrices in any number of dimensions: solving systems, eigenvalues, least squares. It runs computer graphics, network and graph analysis, and machine learning.</p></div>
+<div><h3>Fourier analysis and signals</h3><p>Any repeating signal is a sum of sine waves. Fourier series and transforms explain bandwidth, modulation and filtering, and how Wi-Fi splits a channel into many subcarriers.</p></div>
 </div>
 <h3 style="font-size:20px;margin-bottom:8px">Practice and deeper explanations</h3>
 <ul class="res">
-<li><a href="https://tutorial.math.lamar.edu/Classes/CalcI/CalcI.aspx">Paul's Online Math Notes</a><span>Worked practice problems for every lesson here</span></li>
-<li><a href="https://www.3blue1brown.com/topics/calculus">3Blue1Brown: Essence of Calculus</a><span>Visual intuition for derivatives and integrals</span></li>
-<li><a href="https://www.youtube.com/@ProfessorLeonard">Professor Leonard</a><span>Full-length lectures, slow and thorough</span></li>
-<li><a href="https://openstax.org/details/books/calculus-volume-1">OpenStax Calculus Volume 1</a><span>Free textbook with exercises and answers</span></li>
-<li><a href="https://www.khanacademy.org/math/calculus-1">Khan Academy Calculus 1</a><span>Short videos with instant-feedback exercises</span></li>
+<li><a href="https://tutorial.math.lamar.edu/">Paul's Online Math Notes</a><span>Calculus I, II and III plus differential equations, with practice problems for every lesson here</span></li>
+<li><a href="https://www.3blue1brown.com/topics/calculus">3Blue1Brown: Essence of Calculus</a><span>Visual intuition. Its <a href="https://www.3blue1brown.com/topics/linear-algebra">linear algebra series</a> is the best next step.</span></li>
+<li><a href="https://www.youtube.com/@ProfessorLeonard">Professor Leonard</a><span>Full-length lectures for Calculus 1, 2 and 3, slow and thorough</span></li>
+<li><a href="https://openstax.org/details/books/calculus-volume-1">OpenStax Calculus</a><span>Free textbooks with answers: volume 1, <a href="https://openstax.org/details/books/calculus-volume-2">volume 2</a> and <a href="https://openstax.org/details/books/calculus-volume-3">volume 3</a></span></li>
+<li><a href="https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/">MIT OpenCourseWare 18.02SC</a><span>A complete multivariable calculus course with lectures, recitations and exams</span></li>
+<li><a href="https://www.khanacademy.org/math/multivariable-calculus">Khan Academy</a><span>Short videos and instant-feedback exercises, from Calculus 1 through multivariable</span></li>
 </ul>
 </div></section>
+
 
 <footer class="band foot"><div class="wrap">"Mark done" ticks are saved in this browser only.</div></footer>
 
@@ -983,6 +1796,70 @@ play.addEventListener('click',()=>{if(raf){stop();return}if(+rt.value>=6.28)rt.v
 rt.addEventListener('input',()=>{if(raf)stop();drawUC()});
 chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(raf)stop();rt.value=(SP[+b.dataset.i][1]*Math.PI).toFixed(4);drawUC()});
 
+/* Taylor polynomials */
+const FACT=[1];for(let i=1;i<=16;i++)FACT[i]=FACT[i-1]*i;
+const TY={
+  sin:{f:Math.sin,c:k=>k%2?((k-1)/2%2?-1:1)/FACT[k]:0,v:{x0:-8,x1:8,y0:-3,y1:3},r:[-7.5,7.5],x:2,n:3},
+  cos:{f:Math.cos,c:k=>k%2?0:((k/2)%2?-1:1)/FACT[k],v:{x0:-8,x1:8,y0:-3,y1:3},r:[-7.5,7.5],x:2,n:4},
+  exp:{f:Math.exp,c:k=>1/FACT[k],v:{x0:-4,x1:4,y0:-4,y1:16},r:[-3.8,3.8],x:2,n:3},
+  ln:{f:x=>x>-1?Math.log(1+x):NaN,c:k=>k?(k%2?1:-1)/k:0,v:{x0:-1.5,x1:3,y0:-4,y1:3},r:[-0.95,2.8],x:0.5,n:3,ln:true}};
+const yst=$('#ys'),yf=$('#yf'),yn=$('#yn'),yx=$('#yx');
+const term=(q,k)=>k===0?'1':k===1?'x':q.ln?`x<sup>${k}</sup>/${k}`:`x<sup>${k}</sup>/${k}!`;
+const drawY=()=>{
+  const q=TY[yf.value],v=q.v,F=frame(yst,v,[12,14,28,34]);if(F.W<40||F.H<40)return;
+  const n=+yn.value,x=+yx.value,T=t=>{let s=0;for(let k=0;k<=n;k++)s+=q.c(k)*t**k;return s};
+  const fx=q.f(x),tx=T(x);
+  yst.innerHTML=grid(F,v,'cy')+`<g clip-path="url(#cy)"><path class="cv" d="${curve(F,v,q.f,500)}"/><path class="ty" d="${curve(F,v,T,500)}"/>${seg(F.X(x),F.Y(fx),F.X(x),F.Y(tx),'pj')}<circle class="dt" cx="${f1(F.X(x))}" cy="${f1(F.Y(tx))}" r="6"/><circle class="db" cx="${f1(F.X(x))}" cy="${f1(F.Y(fx))}" r="6"/></g>`;
+  const ts=[];for(let k=0;k<=n;k++){const c=q.c(k);if(c)ts.push([k,c])}
+  const show=ts.length>5?[...ts.slice(0,3),null,ts[ts.length-1]]:ts;
+  let s='';show.forEach((t,i)=>{if(!t){s+=' + …';return}const b=term(q,t[0]);s+=i===0?(t[1]<0?'−':'')+b:(t[1]<0?' − ':' + ')+b});
+  $('#yeq').innerHTML=`T<sub>${n}</sub>(x) = ${s||'0'}`;
+  $('#o-yn').textContent=n;$('#o-yx').textContent=fmt(x,2);
+  $('#y-f').textContent=fmt(fx,4);$('#y-t').textContent=fmt(tx,4);$('#y-e').textContent=fmt(Math.abs(fx-tx),4);
+  $('#y-note').textContent=q.ln?(x>1?'Past x = 1 this series diverges: raising n makes the error worse, not better.':'This series only converges for −1 < x ≤ 1. Push x past 1 and raise n to see it fail.'):'This series converges for every x. Raise n and the red curve hugs the blue one over a wider stretch.';
+};
+yf.addEventListener('change',()=>{const q=TY[yf.value];yx.min=q.r[0];yx.max=q.r[1];yx.value=q.x;yn.value=q.n;drawY()});
+[yn,yx].forEach(e=>e.addEventListener('input',drawY));
+
+/* gradient map */
+const G={
+  bowl:{f:(x,y)=>x*x+y*y,g:(x,y)=>[2*x,2*y]},
+  saddle:{f:(x,y)=>x*x-y*y,g:(x,y)=>[2*x,-2*y]},
+  hill:{f:(x,y)=>4*Math.exp(-(x*x+y*y)/4),g:(x,y)=>{const v=4*Math.exp(-(x*x+y*y)/4);return[-x/2*v,-y/2*v]}},
+  waves:{f:(x,y)=>Math.sin(x)+Math.cos(y),g:(x,y)=>[Math.cos(x),-Math.sin(y)]}};
+const gs=$('#gs'),gfs=$('#gf');
+gs.innerHTML='<g id="gb"></g><g id="gt"></g>';
+const gb=$('#gb'),gt=$('#gt');
+let gp=[1,2],gkey='',gmax=1;
+const gview=()=>{const W=gs.clientWidth,H=gs.clientHeight,L=10,T=10,R=W-10,B=H-10,s=Math.min(R-L,B-T)/6.4,cx=(L+R)/2,cy=(T+B)/2;return{W,H,L,T,R,B,s,X:x=>cx+x*s,Y:y=>cy-y*s,ix:X=>(X-cx)/s,iy:Y=>(cy-Y)/s}};
+const arrow=(x0,y0,x1,y1,c,h)=>{const a=Math.atan2(y1-y0,x1-x0);return seg(x0,y0,x1,y1,c)+`<polygon class="${c}h" points="${f1(x1)},${f1(y1)} ${f1(x1-h*Math.cos(a-0.45))},${f1(y1-h*Math.sin(a-0.45))} ${f1(x1-h*Math.cos(a+0.45))},${f1(y1-h*Math.sin(a+0.45))}"/>`};
+const drawG=()=>{
+  const V=gview();if(V.W<40||V.H<40)return;
+  const q=G[gfs.value],key=gfs.value+'|'+V.W+'|'+V.H;
+  if(key!==gkey){
+    gkey=key;const c=14,vals=[];let lo=Infinity,hi=-Infinity;
+    for(let Y=V.T;Y<V.B;Y+=c)for(let X=V.L;X<V.R;X+=c){const w=Math.min(c,V.R-X),h=Math.min(c,V.B-Y),z=q.f(V.ix(X+w/2),V.iy(Y+h/2));vals.push([X,Y,w,h,z]);if(z<lo)lo=z;if(z>hi)hi=z}
+    let s='';
+    vals.forEach(([X,Y,w,h,z])=>{const b=Math.min(7,Math.floor((z-lo)/((hi-lo)||1)*8));s+=`<rect class="hm" x="${f1(X)}" y="${f1(Y)}" width="${f1(w+0.5)}" height="${f1(h+0.5)}" fill-opacity="${(0.05+b*0.08).toFixed(2)}"/>`});
+    s+=seg(V.L,V.Y(0),V.R,V.Y(0),'ax')+seg(V.X(0),V.T,V.X(0),V.B,'ax');
+    for(let i=-3;i<=3;i++){if(!i)continue;s+=`<text class="tk" x="${f1(V.X(i))}" y="${f1(V.Y(0)+16)}" text-anchor="middle">${fmt(i)}</text><text class="tk" x="${f1(V.X(0)-6)}" y="${f1(V.Y(i)+4)}" text-anchor="end">${fmt(i)}</text>`}
+    const sp=44,pts=[];gmax=0;
+    for(let Y=V.T+sp/2;Y<V.B;Y+=sp)for(let X=V.L+sp/2;X<V.R;X+=sp){const g=q.g(V.ix(X),V.iy(Y)),m=Math.hypot(g[0],g[1]);pts.push([X,Y,g,m]);if(m>gmax)gmax=m}
+    pts.forEach(([X,Y,g,m])=>{if(m<gmax*0.03)return;const l=16*m/gmax+3,ux=g[0]/m*l/2,uy=g[1]/m*l/2;s+=arrow(X-ux,Y+uy,X+ux,Y-uy,'ga',5)});
+    gb.innerHTML=s}
+  const x=gp[0],y=gp[1],g=q.g(x,y),m=Math.hypot(g[0],g[1]),PX=V.X(x),PY=V.Y(y);
+  let t='';if(m>1e-9){const l=Math.max(28,100*m/(gmax||1));t+=arrow(PX,PY,PX+g[0]/m*l,PY-g[1]/m*l,'gr',11)}
+  gt.innerHTML=t+`<circle class="dt" cx="${f1(PX)}" cy="${f1(PY)}" r="7"/>`;
+  $('#g-pt').textContent=`(${fmt(x,2)}, ${fmt(y,2)})`;$('#g-f').textContent=fmt(q.f(x,y));
+  $('#g-g').textContent=`⟨${fmt(g[0])}, ${fmt(g[1])}⟩`;$('#g-m').textContent=fmt(m);
+};
+gfs.addEventListener('change',drawG);
+let gdrag=false;
+const gptr=e=>{const r=gs.getBoundingClientRect(),V=gview(),xm=V.ix(V.R),ym=V.iy(V.T);gp=[Math.max(-xm,Math.min(xm,V.ix(e.clientX-r.left))),Math.max(-ym,Math.min(ym,V.iy(e.clientY-r.top)))];drawG()};
+gs.addEventListener('pointerdown',e=>{gdrag=true;try{gs.setPointerCapture(e.pointerId)}catch(_){}gptr(e)});
+gs.addEventListener('pointermove',e=>{if(gdrag)gptr(e)});
+['pointerup','pointercancel','lostpointercapture'].forEach(t=>gs.addEventListener(t,()=>{gdrag=false}));
+
 /* progress */
 const KEY='calc-scratch-done';
 let done={};try{done=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){done={}}
@@ -994,6 +1871,8 @@ prog();
 const roH=new ResizeObserver(()=>drawHero());roH.observe(hs);
 const roT=new ResizeObserver(()=>drawT());roT.observe(ts);
 const roU=new ResizeObserver(()=>drawUC());roU.observe(us);
+const roY=new ResizeObserver(()=>drawY());roY.observe(yst);
+const roG=new ResizeObserver(()=>drawG());roG.observe(gs);
 }
 </script>
 </body>
